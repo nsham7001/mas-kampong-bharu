@@ -1,0 +1,64 @@
+# ──────────────────────────────────────────────────────────────────
+# Netlify Configuration — MAS Kampong Bharu
+# Docs: https://docs.netlify.com/configure-builds/file-based-configuration/
+# ──────────────────────────────────────────────────────────────────
+
+# ── BUILD ──────────────────────────────────────────────────────────
+[build]
+  publish = "."
+  # No build command — index.html is already production-ready.
+  # Netlify will serve the file directly with no compilation step.
+
+# ── CONTEXT OVERRIDES ─────────────────────────────────────────────
+# Production deploys (main branch)
+[context.production]
+  environment = { NODE_ENV = "production" }
+
+# Branch/PR preview deploys
+[context.deploy-preview]
+  environment = { NODE_ENV = "preview" }
+
+# ── SECURITY HEADERS ──────────────────────────────────────────────
+# Applied to every response from this site.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Clickjacking protection
+    X-Frame-Options = "SAMEORIGIN"
+
+    # MIME-type sniffing protection
+    X-Content-Type-Options = "nosniff"
+
+    # Reflected XSS filter (legacy browsers)
+    X-XSS-Protection = "1; mode=block"
+
+    # Referrer policy — sends origin only on cross-origin requests
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+    # Disable unused browser APIs
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(self), payment=()"
+
+    # Content Security Policy
+    # Allows:
+    #   - Google Fonts (style + font files)
+    #   - Google Sheets CSV API (for CMS data)
+    #   - Google Drive (photo hosting)
+    #   - Google Maps embed (contact section)
+    #   - Inline <style> and <script> (single-file architecture)
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://drive.google.com https://*.googleusercontent.com https://lh3.googleusercontent.com; connect-src 'self' https://docs.google.com; frame-src https://www.google.com https://maps.google.com https://maps.googleapis.com;"
+
+# ── CACHE CONTROL ─────────────────────────────────────────────────
+# index.html: no cache — always fetch fresh so Google Sheet changes
+# are reflected immediately on the next page load.
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# ── REDIRECTS ─────────────────────────────────────────────────────
+# SPA fallback — route all paths to index.html.
+# Required if the site ever adds client-side routing.
+[[redirects]]
+  from  = "/*"
+  to    = "/index.html"
+  status = 200

@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MAS Kampong Bharu — The last traditional Malay village in the heart of Kuala Lumpur. Food, heritage walks, culture & history since 1899.">
+  <title>MAS Kampong Bharu — The Last Malay Village in KL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <style>
+/* ── RESET ──────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#030257;--gold:#F0CB48;--gold-dk:#C9A82A;
+  --bg:#FAFAF8;--bg2:#F3F1ED;--text:#1C1C1A;--muted:#6B6B67;
+  --border:#E0DDD8;--white:#ffffff;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --w:1140px;--px:clamp(1.5rem,5vw,4rem);
+  --spy:clamp(5rem,9vw,8rem);
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);
+  line-height:1.72;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--sans);cursor:pointer}
+
+/* ── LAYOUT ─────────────────────────────────────────────────── */
+.container{max-width:var(--w);margin:0 auto;padding:0 var(--px)}
+.section-pad{padding:var(--spy) var(--px)}
+
+/* ── TYPE ───────────────────────────────────────────────────── */
+.label{display:inline-block;font-size:.68rem;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;margin-bottom:1rem;color:var(--muted)}
+.heading{font-family:var(--serif);font-weight:500;line-height:1.15;letter-spacing:-.01em}
+.h1{font-size:clamp(3rem,8.5vw,6.5rem)}
+.h2{font-size:clamp(2rem,4.5vw,3.2rem)}
+.h3{font-size:clamp(1.3rem,2.5vw,1.65rem)}
+.lead{font-size:1.05rem;color:var(--muted);line-height:1.8;font-weight:300}
+
+/* ── BUTTONS ────────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.9rem;
+  font-family:var(--sans);font-size:.78rem;font-weight:500;letter-spacing:.08em;
+  text-transform:uppercase;border:1.5px solid currentColor;background:transparent;
+  transition:background 200ms var(--ease),color 200ms var(--ease);white-space:nowrap}
+.btn-light{color:var(--white)}.btn-light:hover{background:var(--white);color:var(--navy)}
+.btn-gold{color:var(--navy);border-color:var(--gold);background:var(--gold)}
+.btn-gold:hover{background:var(--gold-dk);border-color:var(--gold-dk)}
+.btn-dark{color:var(--navy)}.btn-dark:hover{background:var(--navy);color:var(--white)}
+.btn-outline-gold{color:var(--gold);border-color:var(--gold)}
+.btn-outline-gold:hover{background:var(--gold);color:var(--navy)}
+
+/* ── ANIMATIONS ─────────────────────────────────────────────── */
+.fade{opacity:0;transform:translateY(26px);
+  transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.fade.in{opacity:1;transform:none}
+.fade.d1{transition-delay:.1s}.fade.d2{transition-delay:.2s}
+.fade.d3{transition-delay:.3s}.fade.d4{transition-delay:.4s}
+@keyframes langFade{from{opacity:.3}to{opacity:1}}
+.lang-swap{animation:langFade .25s var(--ease) forwards}
+@keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+.shimmer{background:linear-gradient(90deg,var(--bg2) 25%,var(--border) 50%,var(--bg2) 75%);
+  background-size:400% 100%;animation:shimmer 1.5s linear infinite}
+
+/* ── ANNOUNCE BAR ───────────────────────────────────────────── */
+#announce{background:var(--gold);color:var(--navy);text-align:center;
+  padding:.6rem var(--px);font-size:.78rem;font-weight:500;
+  letter-spacing:.02em;position:relative;z-index:300}
+#announce a{font-weight:700;text-decoration:underline;color:var(--navy);margin-left:.4rem}
+#announce a:hover{opacity:.75}
+.ann-close{position:absolute;right:1rem;top:50%;transform:translateY(-50%);
+  background:none;border:none;font-size:1.1rem;color:var(--navy);opacity:.5;padding:.25rem;
+  line-height:1;transition:opacity 150ms}
+.ann-close:hover{opacity:1}
+
+/* ── NAV ────────────────────────────────────────────────────── */
+#nav{position:sticky;top:0;z-index:200;background:rgba(250,250,248,.97);
+  backdrop-filter:blur(12px);border-bottom:1px solid transparent;
+  transition:border-color 200ms,box-shadow 200ms}
+#nav.scrolled{border-color:var(--border);box-shadow:0 2px 20px rgba(0,0,0,.06)}
+.nav-bar{max-width:var(--w);margin:0 auto;padding:0 var(--px);height:62px;
+  display:flex;align-items:center;gap:1.5rem}
+.nav-logo{font-family:var(--serif);font-size:1.2rem;font-weight:600;
+  color:var(--navy);letter-spacing:-.01em;white-space:nowrap;margin-right:auto;flex-shrink:0}
+.nav-logo em{color:var(--gold-dk);font-style:normal}
+.nav-links{display:flex;list-style:none;gap:clamp(.9rem,2vw,1.6rem);align-items:center}
+.nav-links a{font-size:.79rem;font-weight:400;color:var(--muted);letter-spacing:.01em;
+  position:relative;padding-bottom:2px;transition:color 180ms}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;
+  transition:transform 200ms var(--ease)}
+.nav-links a:hover{color:var(--navy)}.nav-links a:hover::after{transform:scaleX(1)}
+/* lang pill */
+.lang-pill{display:flex;border:1px solid var(--border);border-radius:2px;
+  overflow:hidden;flex-shrink:0}
+.lang-pill .lsep{width:1px;background:var(--border)}
+.lpb{padding:.3rem .65rem;font-size:.68rem;font-weight:500;letter-spacing:.08em;
+  background:none;border:none;color:var(--muted);transition:background 150ms,color 150ms;line-height:1}
+.lpb[aria-pressed=true]{background:var(--navy);color:var(--white)}
+.lpb:hover:not([aria-pressed=true]){background:var(--bg2);color:var(--text)}
+/* hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;
+  background:none;border:none;padding:4px;flex-shrink:0}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--text);
+  transition:transform .25s var(--ease),opacity .2s}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+#mob-menu{display:none;flex-direction:column;background:var(--bg);
+  border-top:1px solid var(--border);padding:1.5rem var(--px) 2rem}
+#mob-menu.open{display:flex}
+#mob-menu a{font-size:1rem;color:var(--text);padding:.8rem 0;
+  border-bottom:1px solid var(--border);transition:color 150ms}
+#mob-menu a:last-of-type{border-bottom:none}
+#mob-menu a:hover{color:var(--navy)}
+.mob-lang{margin-top:1.25rem;align-self:flex-start}
+
+/* ── HERO ───────────────────────────────────────────────────── */
+#hero{min-height:100vh;background:var(--navy);position:relative;
+  overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
+  padding-bottom:clamp(4rem,8vh,7rem)}
+.hero-bg{position:absolute;inset:0;background-size:cover;
+  background-position:center 40%;opacity:0;transition:opacity 1s var(--ease)}
+.hero-bg.loaded{opacity:1}
+/* ambient gold glow always visible */
+#hero::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 65% 55% at 68% 30%,rgba(240,203,72,.13) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 35% at 18% 78%,rgba(240,203,72,.07) 0%,transparent 60%);
+  pointer-events:none;z-index:1}
+/* photo overlay */
+.hero-overlay{position:absolute;inset:0;
+  background:linear-gradient(160deg,rgba(3,2,87,.88) 0%,rgba(3,2,87,.68) 45%,rgba(3,2,87,.84) 100%);
+  pointer-events:none;z-index:1;opacity:0;transition:opacity .8s}
+.hero-bg.loaded ~ .hero-overlay{opacity:1}
+.hero-content{position:relative;z-index:2;max-width:var(--w);margin:0 auto;
+  padding:7rem var(--px) 0;width:100%}
+.hero-ey{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem}
+.hero-ey::before{content:'';width:32px;height:1px;background:var(--gold);flex-shrink:0}
+.hero-ey span{font-size:.68rem;font-weight:500;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--gold)}
+#hero h1{font-family:var(--serif);color:var(--white);max-width:13ch;
+  margin-bottom:1.75rem;letter-spacing:-.02em}
+.hero-sub{font-size:clamp(.95rem,1.8vw,1.15rem);color:rgba(255,255,255,.62);
+  max-width:48ch;margin-bottom:2.75rem;font-weight:300;line-height:1.8}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.hero-urgency{font-size:.76rem;color:rgba(255,255,255,.38);
+  letter-spacing:.04em;font-style:italic}
+.hero-urgency::before{content:'— '}
+.hero-scroll{position:absolute;bottom:2rem;right:var(--px);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  opacity:0;animation:fadeUp 1s var(--ease) 1.8s forwards}
+@keyframes fadeUp{to{opacity:.35}}
+.hero-scroll span{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(255,255,255,.6)}
+.scroll-line{width:1px;height:44px;
+  background:linear-gradient(to bottom,rgba(255,255,255,.6),transparent);
+  animation:scrollPulse 2s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{opacity:.4;transform:scaleY(1)}
+  50%{opacity:.8;transform:scaleY(.6)}}
+
+/* ── STATS STRIP ────────────────────────────────────────────── */
+#stats{background:var(--navy);border-top:1px solid rgba(255,255,255,.07);
+  padding:3rem var(--px)}
+.stats-grid{max-width:var(--w);margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.stat-item{text-align:center;padding:1rem 0}
+.stat-num{font-family:var(--serif);font-size:clamp(2.5rem,5vw,3.75rem);
+  font-weight:600;color:var(--gold);line-height:1;display:block;
+  margin-bottom:.5rem;letter-spacing:-.02em}
+.stat-lbl{font-size:.76rem;color:rgba(255,255,255,.48);line-height:1.5;
+  letter-spacing:.03em}
+
+/* ── DISCOVER (WHAT TO DO) ──────────────────────────────────── */
+#discover{padding:var(--spy) var(--px);background:var(--bg)}
+.discover-hd{max-width:var(--w);margin:0 auto 3.5rem;text-align:center}
+.discover-hd .label{color:var(--gold-dk)}
+.discover-hd .heading{color:var(--navy);margin-bottom:.65rem}
+.discover-grid{max-width:var(--w);margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--border)}
+.disc-card{padding:2.5rem 1.75rem 2.25rem;border-right:1px solid var(--border);
+  position:relative;overflow:hidden;transition:background 200ms}
+.disc-card:last-child{border-right:none}
+.disc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;
+  height:3px;background:var(--gold);transform:scaleX(0);
+  transition:transform .3s var(--ease)}
+.disc-card:hover{background:var(--bg2)}
+.disc-card:hover::after{transform:scaleX(1)}
+.disc-icon{font-size:2.2rem;margin-bottom:1.25rem;display:block;line-height:1}
+.disc-title{font-family:var(--serif);font-size:1.5rem;font-weight:500;
+  color:var(--navy);margin-bottom:.75rem}
+.disc-desc{font-size:.865rem;color:var(--muted);line-height:1.75;margin-bottom:1.5rem}
+.disc-link{font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--navy);display:inline-flex;align-items:center;gap:.4rem;
+  border-bottom:1.5px solid var(--gold);padding-bottom:1px;transition:gap 200ms}
+.disc-link::after{content:'→'}
+.disc-card:hover .disc-link{gap:.75rem}
+
+/* ── STORY (ABOUT) ──────────────────────────────────────────── */
+#story{padding:var(--spy) var(--px);background:var(--bg2)}
+.story-grid{max-width:var(--w);margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(2.5rem,6vw,5.5rem);align-items:center}
+.story-text .label{color:var(--gold-dk)}
+.story-text .heading{color:var(--navy);margin-bottom:1.5rem}
+.story-text p{color:var(--muted);margin-bottom:1.25rem;line-height:1.85;font-weight:300}
+.story-text .btn{margin-top:.5rem}
+.story-visual{position:relative}
+.story-img{aspect-ratio:4/3;overflow:hidden;background:var(--border);position:relative}
+.story-img img{width:100%;height:100%;object-fit:cover;
+  transition:transform .6s var(--ease)}
+.story-img:hover img{transform:scale(1.04)}
+.story-img-ph{width:100%;height:100%;display:flex;align-items:center;
+  justify-content:center;color:var(--border);font-size:4rem}
+/* decorative offset frame */
+.story-img::before{content:'';position:absolute;top:-10px;right:-10px;
+  width:55%;height:55%;border:2px solid var(--gold);opacity:.35;z-index:-1}
+/* floating badge */
+.mas-badge{position:absolute;bottom:-1.5rem;left:-1.5rem;
+  background:var(--navy);padding:1.25rem 1.5rem;min-width:120px;text-align:center;
+  box-shadow:0 8px 28px rgba(3,2,87,.25)}
+.mas-n{font-family:var(--serif);font-size:2rem;font-weight:600;
+  color:var(--gold);display:block;line-height:1;margin-bottom:.25rem}
+.mas-l{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.6);line-height:1.5}
+
+/* ── FOOD ───────────────────────────────────────────────────── */
+#food{padding:var(--spy) var(--px);background:var(--bg)}
+.food-hd{max-width:var(--w);margin:0 auto 3.5rem}
+.food-hd .label{color:var(--gold-dk)}
+.food-hd .heading{color:var(--navy);margin-bottom:.65rem}
+.food-grid{max-width:var(--w);margin:0 auto;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:1.5rem}
+.food-card{background:var(--white);border:1px solid var(--border);overflow:hidden;
+  transition:box-shadow 200ms,transform 200ms}
+.food-card:hover{box-shadow:0 10px 36px rgba(3,2,87,.1);transform:translateY(-4px)}
+.food-img{aspect-ratio:16/10;overflow:hidden;background:var(--bg2);position:relative}
+.food-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.food-card:hover .food-img img{transform:scale(1.06)}
+.food-img-ph{width:100%;height:100%;display:flex;align-items:center;
+  justify-content:center;font-size:3rem;
+  background:linear-gradient(135deg,var(--bg2),var(--border))}
+.food-body{padding:1.5rem 1.25rem}
+.food-name{font-family:var(--serif);font-size:1.3rem;font-weight:500;
+  color:var(--navy);margin-bottom:.5rem}
+.food-desc{font-size:.85rem;color:var(--muted);line-height:1.7;margin-bottom:1rem}
+.food-meta{display:flex;flex-direction:column;gap:.3rem}
+.food-meta span{font-size:.72rem;color:var(--muted);
+  display:flex;align-items:center;gap:.4rem}
+.food-meta strong{color:var(--text);font-weight:500}
+.food-badge{position:absolute;top:.75rem;left:.75rem;
+  background:var(--gold);color:var(--navy);font-size:.6rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;padding:.25rem .6rem}
+
+/* ── WALK ───────────────────────────────────────────────────── */
+#walk{padding:var(--spy) var(--px);background:var(--navy);position:relative;overflow:hidden}
+#walk::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 80% 50%,rgba(240,203,72,.08) 0%,transparent 70%);
+  pointer-events:none}
+.walk-grid{max-width:var(--w);margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(3rem,6vw,6rem);align-items:start;position:relative}
+.walk-info .label{color:rgba(255,255,255,.4)}
+.walk-info .heading{color:var(--white);margin-bottom:1.25rem}
+.walk-info p{color:rgba(255,255,255,.58);margin-bottom:2rem;
+  font-weight:300;line-height:1.8}
+.walk-sched{display:flex;flex-direction:column;gap:.75rem;margin-bottom:2.5rem}
+.ws-row{display:flex;gap:.875rem;align-items:flex-start}
+.ws-icon{width:36px;height:36px;background:rgba(240,203,72,.1);
+  border:1px solid rgba(240,203,72,.2);display:flex;align-items:center;
+  justify-content:center;font-size:.9rem;flex-shrink:0;color:var(--gold)}
+.ws-text strong{display:block;font-size:.72rem;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--white);margin-bottom:.15rem}
+.ws-text span{font-size:.83rem;color:rgba(255,255,255,.55);line-height:1.6}
+/* walk stops */
+.walk-stops{display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,.06)}
+.ws-stop{background:rgba(255,255,255,.03);padding:1.25rem 1.5rem;
+  display:flex;gap:1rem;align-items:flex-start;transition:background 200ms}
+.ws-stop:hover{background:rgba(255,255,255,.07)}
+.ws-num{font-family:var(--serif);font-size:1.6rem;font-weight:600;
+  color:rgba(240,203,72,.28);line-height:1;min-width:2rem;flex-shrink:0}
+.ws-stop strong{display:block;font-size:.875rem;font-weight:500;
+  color:var(--white);margin-bottom:.2rem}
+.ws-stop span{font-size:.8rem;color:rgba(255,255,255,.48);line-height:1.6}
+
+/* ── URGENCY ────────────────────────────────────────────────── */
+#urgency{padding:var(--spy) var(--px);background:var(--bg2)}
+.urgency-in{max-width:780px;margin:0 auto;text-align:center}
+.urgency-q{font-family:var(--serif);font-size:clamp(1.75rem,4.5vw,3rem);
+  font-weight:500;font-style:italic;color:var(--navy);line-height:1.3;
+  margin-bottom:1.5rem;position:relative}
+.urgency-q::before{content:'"';position:absolute;top:-2rem;left:-1rem;
+  font-size:8rem;font-family:var(--serif);color:var(--gold);opacity:.15;
+  line-height:1;pointer-events:none}
+.urgency-body{color:var(--muted);font-weight:300;line-height:1.85;
+  max-width:56ch;margin:0 auto 2.5rem}
+.urgency-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.urgency-tag{display:inline-block;margin-top:2.5rem;font-size:.7rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  padding:.5rem 1rem;border:1px solid var(--border)}
+
+/* ── GALLERY ────────────────────────────────────────────────── */
+#gallery{padding:var(--spy) var(--px);background:var(--navy)}
+#gallery .label{color:rgba(255,255,255,.38)}
+#gallery .heading{color:var(--white);margin-bottom:.5rem}
+#gallery .lead{color:rgba(255,255,255,.5)}
+.gallery-hd{max-width:var(--w);margin:0 auto 2.5rem}
+.gallery-filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.75rem}
+.gf{padding:.38rem 1rem;font-family:var(--sans);font-size:.7rem;font-weight:500;
+  letter-spacing:.06em;text-transform:uppercase;background:none;
+  border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.45);
+  transition:background 180ms,color 180ms,border-color 180ms}
+.gf.active,.gf:hover{background:rgba(240,203,72,.14);
+  border-color:var(--gold);color:var(--gold)}
+.gallery-mason{max-width:var(--w);margin:0 auto;columns:3;column-gap:.65rem}
+.gi{break-inside:avoid;margin-bottom:.65rem;overflow:hidden;
+  position:relative;background:rgba(255,255,255,.04);cursor:zoom-in}
+.gi img{width:100%;display:block;transition:transform .5s var(--ease)}
+.gi:hover img{transform:scale(1.05)}
+.gi-cap{position:absolute;bottom:0;left:0;right:0;
+  padding:2rem .875rem .875rem;
+  background:linear-gradient(transparent,rgba(3,2,87,.85));
+  color:rgba(255,255,255,.9);font-size:.78rem;opacity:0;
+  transition:opacity 220ms}
+.gi:hover .gi-cap{opacity:1}
+.gi-ph{aspect-ratio:4/3;display:flex;align-items:center;
+  justify-content:center;color:rgba(255,255,255,.12);font-size:2.5rem}
+.gallery-ugc{max-width:var(--w);margin:2.5rem auto 0;
+  padding:1.5rem 2rem;border:1px solid rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:2rem;flex-wrap:wrap}
+.ugc-t{font-size:.875rem;color:rgba(255,255,255,.5)}
+.ugc-t strong{color:var(--gold)}
+.ugc-tag{font-size:.78rem;font-weight:500;color:rgba(255,255,255,.38);
+  letter-spacing:.06em;border:1px solid rgba(255,255,255,.14);
+  padding:.4rem .9rem;background:none;transition:border-color 180ms,color 180ms}
+.ugc-tag:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ── COMMUNITY (TEAM) ───────────────────────────────────────── */
+#community{padding:var(--spy) var(--px);background:var(--bg)}
+.community-hd{max-width:var(--w);margin:0 auto 3.5rem}
+.community-hd .label{color:var(--gold-dk)}
+.community-hd .heading{color:var(--navy)}
+.community-grid{max-width:var(--w);margin:0 auto;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  gap:2.5rem 2rem}
+.cc{text-align:center}
+.cc-av{width:100px;height:100px;border-radius:50%;overflow:hidden;
+  margin:0 auto 1.25rem;background:var(--bg2);border:3px solid var(--border)}
+.cc-av img{width:100%;height:100%;object-fit:cover}
+.cc-av-ph{width:100%;height:100%;display:flex;align-items:center;
+  justify-content:center;color:var(--border);font-size:2rem}
+.cc-name{font-family:var(--serif);font-size:1.15rem;font-weight:500;
+  color:var(--navy);margin-bottom:.25rem}
+.cc-role{font-size:.68rem;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--gold-dk);margin-bottom:.65rem}
+.cc-bio{font-size:.83rem;color:var(--muted);line-height:1.75}
+
+/* ── RESOURCES ──────────────────────────────────────────────── */
+#resources{padding:var(--spy) var(--px);background:var(--bg2)}
+.resources-hd{max-width:var(--w);margin:0 auto 3.5rem}
+.resources-hd .label{color:var(--gold-dk)}
+.resources-hd .heading{color:var(--navy)}
+.resources-grid{max-width:var(--w);margin:0 auto;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:1.25rem}
+.rc{background:var(--white);border:1px solid var(--border);
+  padding:1.5rem 1.25rem;display:flex;gap:1rem;align-items:flex-start;
+  transition:box-shadow 200ms;cursor:pointer}
+.rc:hover{box-shadow:0 4px 18px rgba(3,2,87,.08)}
+.rc-icon{width:44px;height:44px;background:var(--navy);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0}
+.rc-title{font-family:var(--serif);font-size:1rem;font-weight:500;
+  color:var(--navy);margin-bottom:.3rem}
+.rc-desc{font-size:.77rem;color:var(--muted);line-height:1.6;margin-bottom:.5rem}
+.rc-type{font-size:.63rem;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--gold-dk)}
+/* group booking CTA banner */
+.group-cta{max-width:var(--w);margin:3rem auto 0;background:var(--navy);
+  padding:2.5rem 3rem;display:flex;align-items:center;
+  justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.group-cta strong{display:block;font-family:var(--serif);font-size:1.5rem;
+  font-weight:500;color:var(--white);margin-bottom:.4rem}
+.group-cta span{font-size:.875rem;color:rgba(255,255,255,.52)}
+
+/* ── VISIT (PRACTICAL INFO) ─────────────────────────────────── */
+#visit{padding:var(--spy) var(--px);background:var(--bg)}
+.visit-hd{max-width:var(--w);margin:0 auto 3.5rem}
+.visit-hd .label{color:var(--gold-dk)}
+.visit-hd .heading{color:var(--navy)}
+.visit-blocks{max-width:var(--w);margin:0 auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem;margin-bottom:3rem}
+.vb{padding:2rem 1.75rem;background:var(--bg2);
+  border-bottom:3px solid transparent;transition:border-color 220ms}
+.vb:hover{border-color:var(--gold)}
+.vb-title{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem}
+.vb-icon{font-size:1.3rem}
+.vb-title h3{font-family:var(--serif);font-size:1.1rem;font-weight:500;color:var(--navy)}
+.transport-list{display:flex;flex-direction:column;gap:.8rem}
+.ti{display:flex;gap:.75rem;align-items:flex-start}
+.ti-tag{font-size:.62rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  background:var(--navy);color:var(--white);padding:.2rem .5rem;
+  flex-shrink:0;margin-top:.15rem;line-height:1.5}
+.ti-t{font-size:.83rem;color:var(--muted);line-height:1.6}
+.timing-list{display:flex;flex-direction:column;gap:.9rem}
+.tim{display:flex;flex-direction:column;gap:.15rem}
+.tim-l{font-size:.7rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--navy)}
+.tim-v{font-size:.83rem;color:var(--muted);line-height:1.6}
+.tim-n{font-size:.75rem;color:var(--gold-dk);font-style:italic}
+.walk-times{display:flex;flex-direction:column;gap:.9rem}
+.wt{display:flex;flex-direction:column;gap:.15rem}
+.wt-l{font-size:.7rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--navy)}
+.wt-v{font-size:.83rem;color:var(--muted);line-height:1.6}
+.wt-free{display:inline-block;margin-top:.25rem;font-size:.65rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;background:var(--gold);
+  color:var(--navy);padding:.2rem .6rem}
+
+/* ── CONTACT ────────────────────────────────────────────────── */
+#contact{padding:var(--spy) var(--px);background:var(--bg2)}
+.contact-grid{max-width:var(--w);margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(2.5rem,6vw,5.5rem);align-items:start}
+.contact-info .label{color:var(--gold-dk)}
+.contact-info .heading{color:var(--navy);margin-bottom:.75rem}
+.contact-intro{font-size:.95rem;color:var(--muted);margin-bottom:2.5rem;
+  max-width:38ch;font-weight:300;line-height:1.8}
+.contact-list{display:flex;flex-direction:column;gap:1.4rem;margin-bottom:2.5rem}
+.c-row{display:flex;gap:1rem;align-items:flex-start}
+.c-icon{width:36px;height:36px;background:var(--navy);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.c-text strong{display:block;font-size:.68rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin-bottom:.15rem}
+.c-text span{font-size:.9rem;color:var(--muted)}
+.map-wrap{aspect-ratio:4/3;overflow:hidden;background:var(--border)}
+.map-wrap iframe{width:100%;height:100%;border:none}
+
+/* ── FOOTER ─────────────────────────────────────────────────── */
+footer{background:var(--navy);padding:0}
+.ft-top{max-width:var(--w);margin:0 auto;padding:3.5rem var(--px) 3rem;
+  display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;
+  border-bottom:1px solid rgba(255,255,255,.07)}
+.ft-logo{font-family:var(--serif);font-size:1.15rem;font-weight:600;
+  color:var(--white);display:block;margin-bottom:.75rem}
+.ft-brand p{font-size:.82rem;color:rgba(255,255,255,.4);
+  line-height:1.75;max-width:30ch}
+.ft-col h4{font-size:.67rem;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:rgba(255,255,255,.32);margin-bottom:1rem}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.ft-col li a{font-size:.82rem;color:rgba(255,255,255,.48);transition:color 150ms}
+.ft-col li a:hover{color:var(--gold)}
+.ft-bot{max-width:var(--w);margin:0 auto;padding:1.5rem var(--px);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;flex-wrap:wrap}
+.ft-copy{font-size:.74rem;color:rgba(255,255,255,.3);line-height:1.7}
+.ft-updated{font-size:.7rem;color:rgba(255,255,255,.22)}
+.ft-socials{display:flex;gap:.65rem}
+.soc{width:34px;height:34px;border:1px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.38);font-size:.75rem;font-weight:600;
+  transition:border-color 180ms,color 180ms}
+.soc:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ── RESPONSIVE ─────────────────────────────────────────────── */
+@media(max-width:1000px){
+  .discover-grid{grid-template-columns:repeat(2,1fr)}
+  .disc-card:nth-child(2){border-right:none}
+  .disc-card{border-bottom:1px solid var(--border)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .walk-grid{grid-template-columns:1fr}
+  .visit-blocks{grid-template-columns:1fr 1fr}
+  .ft-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .nav-links{display:none}.hamburger{display:flex}
+  .story-grid{grid-template-columns:1fr}.story-img{order:-1}
+  .gallery-mason{columns:2}
+  .contact-grid{grid-template-columns:1fr}
+  .ft-top{grid-template-columns:1fr;gap:2rem}
+  .ft-bot{flex-direction:column;align-items:flex-start}
+  .group-cta{flex-direction:column}
+  .gallery-ugc{flex-direction:column;gap:1rem}
+}
+@media(max-width:520px){
+  .discover-grid{grid-template-columns:1fr}
+  .disc-card{border-right:none}
+  .gallery-mason{columns:1}
+  .hero-ctas{flex-direction:column;align-items:flex-start}
+  .visit-blocks{grid-template-columns:1fr}
+}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+
+<!-- ── ANNOUNCEMENT BAR ───────────────────────────────────── -->
+<div id="announce" role="region" aria-label="Site announcement">
+  <span data-i18n="ann_text">🕌 Free Heritage Walk every Tuesday, Thursday &amp; Sunday — 9AM at Kelab Sultan Sulaiman</span>
+  <a href="#walk" data-i18n="ann_link">Book a spot →</a>
+  <button class="ann-close" onclick="this.parentElement.style.display='none'"
+    aria-label="Dismiss announcement">×</button>
+</div>
+
+<!-- ── NAVIGATION ─────────────────────────────────────────── -->
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-bar">
+    <a href="#hero" class="nav-logo" id="site-logo">
+      MAS <em>Kampong Bharu</em>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="#story"     data-i18n="nav_story">Our Story</a></li>
+      <li><a href="#discover"  data-i18n="nav_discover">Visit &amp; Explore</a></li>
+      <li><a href="#walk"      data-i18n="nav_walk">Heritage Walk</a></li>
+      <li><a href="#gallery"   data-i18n="nav_gallery">Gallery</a></li>
+      <li><a href="#visit"     data-i18n="nav_visit">Plan Your Visit</a></li>
+    </ul>
+    <div class="lang-pill" role="group" aria-label="Language selector">
+      <button class="lpb" id="btn-en" aria-pressed="true"
+        data-i18n-aria="aria_en" onclick="setLanguage('en')">EN</button>
+      <div class="lsep" aria-hidden="true"></div>
+      <button class="lpb" id="btn-bm" aria-pressed="false"
+        data-i18n-aria="aria_bm" onclick="setLanguage('bm')">BM</button>
+    </div>
+    <button class="hamburger" id="hamburger"
+      aria-expanded="false" aria-controls="mob-menu"
+      aria-label="Open navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div id="mob-menu" role="menu" aria-hidden="true">
+    <a href="#story"    data-i18n="nav_story"    role="menuitem">Our Story</a>
+    <a href="#discover" data-i18n="nav_discover"  role="menuitem">Visit &amp; Explore</a>
+    <a href="#walk"     data-i18n="nav_walk"      role="menuitem">Heritage Walk</a>
+    <a href="#gallery"  data-i18n="nav_gallery"   role="menuitem">Gallery</a>
+    <a href="#visit"    data-i18n="nav_visit"     role="menuitem">Plan Your Visit</a>
+    <div class="lang-pill mob-lang" role="group" aria-label="Language selector">
+      <button class="lpb" id="btn-en-m" aria-pressed="true"  onclick="setLanguage('en')">EN</button>
+      <div class="lsep" aria-hidden="true"></div>
+      <button class="lpb" id="btn-bm-m" aria-pressed="false" onclick="setLanguage('bm')">BM</button>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ── HERO ───────────────────────────────────────────────── -->
+<section id="hero" aria-labelledby="hero-h1">
+  <!-- CONFIGURE: set hero_photo_url in site_config sheet for full-bleed photo -->
+  <div class="hero-bg" id="hero-bg" role="img" aria-label="Kampong Bharu village"></div>
+  <div class="hero-overlay" id="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-ey" aria-hidden="true">
+      <span data-i18n="hero_ey">Kampong Bharu, Kuala Lumpur — Est. 1899</span>
+    </div>
+    <h1 id="hero-h1" class="heading h1" data-i18n="hero_h1">
+      The Last Malay Village<br>in the Heart of KL
+    </h1>
+    <p class="hero-sub" id="hero-sub" data-i18n="hero_sub">
+      125 years of Malay heritage, food &amp; culture — steps from the Petronas Twin Towers.
+    </p>
+    <div class="hero-ctas">
+      <a href="#visit"   class="btn btn-gold"  data-i18n="hero_cta1">Plan My Visit</a>
+      <a href="#discover" class="btn btn-light" data-i18n="hero_cta2">Explore Heritage</a>
+    </div>
+    <p class="hero-urgency" data-i18n="hero_urgency">
+      Visit before the city changes — experience living heritage
+    </p>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <span data-i18n="scroll_hint">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+
+<!-- ── STATS STRIP ─────────────────────────────────────────── -->
+<section id="stats" aria-label="Key facts">
+  <div class="stats-grid">
+    <div class="stat-item fade">
+      <span class="stat-num">125+</span>
+      <span class="stat-lbl" data-i18n="stat1">Years of<br>Heritage</span>
+    </div>
+    <div class="stat-item fade d1">
+      <span class="stat-num">7</span>
+      <span class="stat-lbl" data-i18n="stat2">Traditional<br>Villages</span>
+    </div>
+    <div class="stat-item fade d2">
+      <span class="stat-num">3×</span>
+      <span class="stat-lbl" data-i18n="stat3">Free Walks<br>Every Week</span>
+    </div>
+    <div class="stat-item fade d3">
+      <span class="stat-num">4.5★</span>
+      <span class="stat-lbl" data-i18n="stat4">On<br>TripAdvisor</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── DISCOVER ────────────────────────────────────────────── -->
+<section id="discover" aria-labelledby="discover-h2">
+  <div class="discover-hd fade">
+    <span class="label" data-i18n="disc_label">What To Do Here</span>
+    <h2 id="discover-h2" class="heading h2" data-i18n="disc_heading">Four Reasons to Visit</h2>
+    <p class="lead" data-i18n="disc_lead">From food trails to heritage walks — there is something for every visitor.</p>
+  </div>
+  <div class="discover-grid fade d1">
+    <div class="disc-card">
+      <span class="disc-icon" aria-hidden="true">🍛</span>
+      <div class="disc-title" data-i18n="disc1_title">Eat</div>
+      <p class="disc-desc" data-i18n="disc1_desc">Taste authentic Nasi Lemak, Satay Padang, and Kuih-Muih from stalls that have served the same recipes for generations.</p>
+      <a href="#food" class="disc-link" data-i18n="disc1_link">Food Guide</a>
+    </div>
+    <div class="disc-card">
+      <span class="disc-icon" aria-hidden="true">🚶</span>
+      <div class="disc-title" data-i18n="disc2_title">Walk</div>
+      <p class="disc-desc" data-i18n="disc2_desc">Join a free 2.5-hour guided heritage walk through seven villages, mosques, and 100-year-old wooden stilt houses.</p>
+      <a href="#walk" class="disc-link" data-i18n="disc2_link">Walk Schedule</a>
+    </div>
+    <div class="disc-card">
+      <span class="disc-icon" aria-hidden="true">📸</span>
+      <div class="disc-title" data-i18n="disc3_title">Shoot</div>
+      <p class="disc-desc" data-i18n="disc3_desc">Photograph the iconic Blue House, the Minangkabau Gateway arch, and the impossible contrast of village rooftops against the Twin Towers.</p>
+      <a href="#gallery" class="disc-link" data-i18n="disc3_link">View Gallery</a>
+    </div>
+    <div class="disc-card">
+      <span class="disc-icon" aria-hidden="true">📚</span>
+      <div class="disc-title" data-i18n="disc4_title">Learn</div>
+      <p class="disc-desc" data-i18n="disc4_desc">Explore 125 years of Malay history. Download study guides, book a school group visit, and dive into the heritage conservation story.</p>
+      <a href="#resources" class="disc-link" data-i18n="disc4_link">Resources</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── STORY (ABOUT) ───────────────────────────────────────── -->
+<section id="story" aria-labelledby="story-h2">
+  <div class="story-grid fade">
+    <div class="story-text">
+      <span class="label" data-i18n="story_label">Our Heritage</span>
+      <h2 id="story-h2" class="heading h2" data-i18n="story_heading">A Village That Refused to Disappear</h2>
+      <p id="story-p1" data-i18n="story_p1">
+        Established in 1899 under a royal land grant from the Sultan of Selangor, Kampong Bharu is the only traditional Malay village still standing inside a major city. The Malay Agricultural Settlement (MAS) designation — unique in Malaysia — has protected this land and its community for over a century.
+      </p>
+      <p id="story-p2" data-i18n="story_p2">
+        While skyscrapers rose around it, Kampong Bharu held its ground. Wooden stilt houses, coconut palms, morning food stalls, and the call to prayer from Masjid Jamek — they are all still here. Come and see it for yourself.
+      </p>
+      <a href="#contact" class="btn btn-dark" data-i18n="hero_cta1">Plan My Visit</a>
+    </div>
+    <div class="story-visual">
+      <div class="story-img" id="story-img-wrap">
+        <div class="story-img-ph" id="story-img-ph" aria-hidden="true">◈</div>
+      </div>
+      <div class="mas-badge" aria-label="Established 1899">
+        <span class="mas-n">1899</span>
+        <span class="mas-l" data-i18n="mas_badge">Est. by<br>Royal Grant</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── FOOD ────────────────────────────────────────────────── -->
+<section id="food" aria-labelledby="food-h2">
+  <div class="food-hd fade">
+    <span class="label" data-i18n="food_label">Food Trail</span>
+    <h2 id="food-h2" class="heading h2" data-i18n="food_heading">Where Flavour Meets Tradition</h2>
+    <p class="lead" style="max-width:52ch" data-i18n="food_lead">
+      Kampong Bharu's food scene is the most authentic in KL. These dishes have been cooked here for generations — no shortcuts, no shortcuts.
+    </p>
+  </div>
+  <div class="food-grid fade d1" id="food-grid">
+    <!-- shimmer placeholders -->
+    <div class="food-card shimmer" style="height:280px"></div>
+    <div class="food-card shimmer" style="height:280px"></div>
+    <div class="food-card shimmer" style="height:280px"></div>
+    <div class="food-card shimmer" style="height:280px"></div>
+  </div>
+</section>
+
+
+<!-- ── HERITAGE WALK ────────────────────────────────────────── -->
+<section id="walk" aria-labelledby="walk-h2">
+  <div class="walk-grid">
+    <div class="walk-info fade">
+      <span class="label" data-i18n="walk_label">Guided Experience</span>
+      <h2 id="walk-h2" class="heading h2" data-i18n="walk_heading">The Heritage Walk</h2>
+      <p data-i18n="walk_desc">A free 2.5-hour guided walk through the living history of Kampong Bharu. Led by local heritage guides, the route takes in seven villages, historic landmarks, and stories you won't find in any guidebook.</p>
+      <div class="walk-sched">
+        <div class="ws-row">
+          <div class="ws-icon" aria-hidden="true">📅</div>
+          <div class="ws-text">
+            <strong data-i18n="walk_days_l">Days</strong>
+            <span data-i18n="walk_days">Tuesday, Thursday &amp; Sunday</span>
+          </div>
+        </div>
+        <div class="ws-row">
+          <div class="ws-icon" aria-hidden="true">⏰</div>
+          <div class="ws-text">
+            <strong data-i18n="walk_time_l">Time</strong>
+            <span data-i18n="walk_time">9:00 AM — 11:30 AM</span>
+          </div>
+        </div>
+        <div class="ws-row">
+          <div class="ws-icon" aria-hidden="true">📍</div>
+          <div class="ws-text">
+            <strong data-i18n="walk_start_l">Meeting Point</strong>
+            <span data-i18n="walk_start">Kelab Sultan Sulaiman, Jalan Raja Muda Musa</span>
+          </div>
+        </div>
+        <div class="ws-row">
+          <div class="ws-icon" aria-hidden="true">💰</div>
+          <div class="ws-text">
+            <strong data-i18n="walk_cost_l">Cost</strong>
+            <span data-i18n="walk_cost">Free — donations welcome</span>
+          </div>
+        </div>
+      </div>
+      <a href="#contact" class="btn btn-outline-gold" data-i18n="walk_cta">Book a Spot</a>
+    </div>
+
+    <div class="walk-stops fade d2">
+      <div class="ws-stop">
+        <div class="ws-num">01</div>
+        <div>
+          <strong data-i18n="stop1_name">Kampung Baru Gateway</strong>
+          <span data-i18n="stop1_desc">Iconic Minangkabau-inspired arch — the entrance to the village</span>
+        </div>
+      </div>
+      <div class="ws-stop">
+        <div class="ws-num">02</div>
+        <div>
+          <strong data-i18n="stop2_name">Kelab Sultan Sulaiman</strong>
+          <span data-i18n="stop2_desc">Historic 1920s club, birthplace of early Malay political movements</span>
+        </div>
+      </div>
+      <div class="ws-stop">
+        <div class="ws-num">03</div>
+        <div>
+          <strong data-i18n="stop3_name">Rumah Biru (The Blue House)</strong>
+          <span data-i18n="stop3_desc">The most photographed traditional Malay house in KL</span>
+        </div>
+      </div>
+      <div class="ws-stop">
+        <div class="ws-num">04</div>
+        <div>
+          <strong data-i18n="stop4_name">Masjid Jamek Kg. Bharu</strong>
+          <span data-i18n="stop4_desc">Beautiful mosque blending Mughal and traditional Malay architecture</span>
+        </div>
+      </div>
+      <div class="ws-stop">
+        <div class="ws-num">05</div>
+        <div>
+          <strong data-i18n="stop5_name">Heritage Food Stalls</strong>
+          <span data-i18n="stop5_desc">End the walk the right way — Nasi Lemak and Teh Tarik at Wanjo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── URGENCY ─────────────────────────────────────────────── -->
+<section id="urgency" aria-labelledby="urgency-h2">
+  <div class="urgency-in fade">
+    <p class="urgency-q" id="urgency-h2" data-i18n="urgency_quote">
+      A village frozen in time — for now.
+    </p>
+    <p class="urgency-body" data-i18n="urgency_body">
+      Kampong Bharu has stood for 125 years in the heart of Kuala Lumpur. As the city's skyline transforms around it, this living heritage community faces its greatest test yet. Every visit is an act of preservation. Come experience it, share it, and help ensure it is never forgotten.
+    </p>
+    <div class="urgency-ctas">
+      <a href="#visit"   class="btn btn-dark"        data-i18n="urgency_cta1">Plan My Visit</a>
+      <a href="#contact" class="btn btn-outline-gold" data-i18n="urgency_cta2">Get Involved</a>
+    </div>
+    <div class="urgency-tag" data-i18n="urgency_tag">
+      Malay Agricultural Settlement (MAS) — Protected since 1950
+    </div>
+  </div>
+</section>
+
+
+<!-- ── GALLERY ─────────────────────────────────────────────── -->
+<section id="gallery" aria-labelledby="gallery-h2">
+  <div class="gallery-hd fade">
+    <span class="label" data-i18n="gal_label">Visual Story</span>
+    <h2 id="gallery-h2" class="heading h2" data-i18n="gal_heading">Our Work</h2>
+    <p class="lead" data-i18n="gal_lead">A photographer's paradise. A historian's archive. A community's memory.</p>
+    <div class="gallery-filters" role="group" aria-label="Filter gallery by category">
+      <button class="gf active" data-cat="all"          data-i18n="gf_all">All</button>
+      <button class="gf"        data-cat="architecture" data-i18n="gf_arch">Architecture</button>
+      <button class="gf"        data-cat="food"         data-i18n="gf_food">Food</button>
+      <button class="gf"        data-cat="culture"      data-i18n="gf_culture">Culture</button>
+      <button class="gf"        data-cat="people"       data-i18n="gf_people">People</button>
+    </div>
+  </div>
+  <div class="gallery-mason fade d1" id="gallery-grid">
+    <!-- populated by JS -->
+  </div>
+  <div class="gallery-ugc fade d2">
+    <p class="ugc-t" data-i18n="ugc_text">
+      Share your visit — tag <strong>#KampongBharuKL</strong> on Instagram to be featured here
+    </p>
+    <button class="ugc-tag" onclick="window.open('https://www.instagram.com/explore/tags/kampongbharukl/','_blank')"
+      data-i18n="ugc_btn">#KampongBharuKL</button>
+  </div>
+</section>
+
+
+<!-- ── COMMUNITY (TEAM) ────────────────────────────────────── -->
+<section id="community" aria-labelledby="community-h2">
+  <div class="community-hd fade">
+    <span class="label" data-i18n="comm_label">Community Leaders</span>
+    <h2 id="community-h2" class="heading h2" data-i18n="comm_heading">The People Behind the Heritage</h2>
+  </div>
+  <div class="community-grid fade d1" id="team-grid">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+
+<!-- ── RESOURCES ───────────────────────────────────────────── -->
+<section id="resources" aria-labelledby="resources-h2">
+  <div class="resources-hd fade">
+    <span class="label" data-i18n="res_label">For Students &amp; Teachers</span>
+    <h2 id="resources-h2" class="heading h2" data-i18n="res_heading">Educational Resources</h2>
+  </div>
+  <div class="resources-grid fade d1">
+    <div class="rc" role="button" tabindex="0" aria-label="Download heritage walk route map">
+      <div class="rc-icon" aria-hidden="true">🗺</div>
+      <div>
+        <div class="rc-title" data-i18n="res1_title">Heritage Walk Route Map</div>
+        <p class="rc-desc" data-i18n="res1_desc">Printable route covering all five heritage stops with transport access notes.</p>
+        <span class="rc-type" data-i18n="res_pdf">PDF Download</span>
+      </div>
+    </div>
+    <div class="rc" role="button" tabindex="0" aria-label="Download history fact sheet">
+      <div class="rc-icon" aria-hidden="true">📄</div>
+      <div>
+        <div class="rc-title" data-i18n="res2_title">History Fact Sheet</div>
+        <p class="rc-desc" data-i18n="res2_desc">125 years in two pages — from the 1899 royal land grant to the present day.</p>
+        <span class="rc-type" data-i18n="res_pdf">PDF Download</span>
+      </div>
+    </div>
+    <div class="rc" role="button" tabindex="0" aria-label="Download architecture guide">
+      <div class="rc-icon" aria-hidden="true">🏠</div>
+      <div>
+        <div class="rc-title" data-i18n="res3_title">Malay Architecture Guide</div>
+        <p class="rc-desc" data-i18n="res3_desc">Illustrated guide to traditional Malay stilt house design, carvings, and craftsmanship.</p>
+        <span class="rc-type" data-i18n="res_pdf">PDF Download</span>
+      </div>
+    </div>
+    <div class="rc" role="button" tabindex="0" aria-label="Download teacher lesson plan">
+      <div class="rc-icon" aria-hidden="true">🎓</div>
+      <div>
+        <div class="rc-title" data-i18n="res4_title">Teacher Lesson Plan</div>
+        <p class="rc-desc" data-i18n="res4_desc">Urbanisation &amp; heritage conservation — a structured field trip guide for Form 4–5.</p>
+        <span class="rc-type" data-i18n="res_plan">Lesson Plan</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="group-cta fade d2">
+    <div>
+      <strong data-i18n="grp_title">Planning a School or Group Visit?</strong>
+      <span data-i18n="grp_sub">We welcome educational groups, researchers, and guided tours. Contact us to arrange.</span>
+    </div>
+    <a href="#contact" class="btn btn-outline-gold" data-i18n="grp_cta">Enquire Now</a>
+  </div>
+</section>
+
+
+<!-- ── VISIT (PRACTICAL INFO) ──────────────────────────────── -->
+<section id="visit" aria-labelledby="visit-h2">
+  <div class="visit-hd fade">
+    <span class="label" data-i18n="visit_label">Getting Here</span>
+    <h2 id="visit-h2" class="heading h2" data-i18n="visit_heading">Plan Your Visit</h2>
+  </div>
+  <div class="visit-blocks">
+    <div class="vb fade">
+      <div class="vb-title">
+        <span class="vb-icon" aria-hidden="true">🚆</span>
+        <h3 data-i18n="vb1_title">Getting Here</h3>
+      </div>
+      <div class="transport-list">
+        <div class="ti">
+          <span class="ti-tag">LRT</span>
+          <span class="ti-t" data-i18n="trans_lrt">Kelana Jaya Line → Kampong Baru station (5 min walk)</span>
+        </div>
+        <div class="ti">
+          <span class="ti-tag">Mono</span>
+          <span class="ti-t" data-i18n="trans_mono">KL Monorail → Medan Tuanku station (10 min walk)</span>
+        </div>
+        <div class="ti">
+          <span class="ti-tag">Car</span>
+          <span class="ti-t" data-i18n="trans_car">Street parking on Jalan Raja Alang · Mydin Mall parking nearby</span>
+        </div>
+        <div class="ti">
+          <span class="ti-tag">Grab</span>
+          <span class="ti-t" data-i18n="trans_grab">Search "Kampung Baru Gateway" in Grab or Google Maps</span>
+        </div>
+      </div>
+    </div>
+    <div class="vb fade d1">
+      <div class="vb-title">
+        <span class="vb-icon" aria-hidden="true">🌤</span>
+        <h3 data-i18n="vb2_title">Best Time to Visit</h3>
+      </div>
+      <div class="timing-list">
+        <div class="tim">
+          <span class="tim-l" data-i18n="time1_l">Early Morning</span>
+          <span class="tim-v" data-i18n="time1_v">6:00 AM – 10:00 AM</span>
+          <span class="tim-n" data-i18n="time1_n">Food stalls at peak · cooler weather · best light for photography</span>
+        </div>
+        <div class="tim">
+          <span class="tim-l" data-i18n="time2_l">Late Afternoon</span>
+          <span class="tim-v" data-i18n="time2_v">4:00 PM – 7:00 PM</span>
+          <span class="tim-n" data-i18n="time2_n">Golden hour photography · evening stalls open</span>
+        </div>
+        <div class="tim">
+          <span class="tim-l" data-i18n="time3_l">Avoid Midday</span>
+          <span class="tim-v" data-i18n="time3_v">11:00 AM – 3:00 PM</span>
+          <span class="tim-n" data-i18n="time3_n">Very hot · many food stalls close between meals</span>
+        </div>
+      </div>
+    </div>
+    <div class="vb fade d2">
+      <div class="vb-title">
+        <span class="vb-icon" aria-hidden="true">🗓</span>
+        <h3 data-i18n="vb3_title">Heritage Walk Schedule</h3>
+      </div>
+      <div class="walk-times">
+        <div class="wt">
+          <span class="wt-l" data-i18n="wt1_l">Days</span>
+          <span class="wt-v" data-i18n="wt1_v">Every Tuesday, Thursday &amp; Sunday</span>
+        </div>
+        <div class="wt">
+          <span class="wt-l" data-i18n="wt2_l">Time</span>
+          <span class="wt-v" data-i18n="wt2_v">9:00 AM – 11:30 AM (2.5 hours)</span>
+        </div>
+        <div class="wt">
+          <span class="wt-l" data-i18n="wt3_l">Start Point</span>
+          <span class="wt-v" data-i18n="wt3_v">Kelab Sultan Sulaiman</span>
+        </div>
+        <div class="wt">
+          <span class="wt-l" data-i18n="wt4_l">Cost</span>
+          <span class="wt-v"><span class="wt-free" data-i18n="wt_free">FREE</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── CONTACT ─────────────────────────────────────────────── -->
+<section id="contact" aria-labelledby="contact-h2">
+  <div class="contact-grid fade">
+    <div class="contact-info">
+      <span class="label" data-i18n="contact_label">Find Us</span>
+      <h2 id="contact-h2" class="heading h2" data-i18n="contact_heading">Get in Touch</h2>
+      <p class="contact-intro" data-i18n="contact_intro">
+        Questions about visiting, group bookings, heritage walks, or media enquiries — we would love to hear from you.
+      </p>
+      <div class="contact-list">
+        <div class="c-row">
+          <div class="c-icon" aria-hidden="true">✉</div>
+          <div class="c-text">
+            <strong data-i18n="lbl_email">Email</strong>
+            <span id="contact-email">info@maskampongbharu.org.my</span>
+          </div>
+        </div>
+        <div class="c-row">
+          <div class="c-icon" aria-hidden="true">☏</div>
+          <div class="c-text">
+            <strong data-i18n="lbl_phone">Phone</strong>
+            <span id="contact-phone">+60 3-XXXX XXXX</span>
+          </div>
+        </div>
+        <div class="c-row">
+          <div class="c-icon" aria-hidden="true">⌖</div>
+          <div class="c-text">
+            <strong data-i18n="lbl_address">Address</strong>
+            <span id="contact-address">Kampong Bharu, 50480 Kuala Lumpur</span>
+          </div>
+        </div>
+      </div>
+      <a href="mailto:info@maskampongbharu.org.my" class="btn btn-dark"
+        id="contact-btn" data-i18n="contact_btn">Send Email</a>
+    </div>
+    <div class="map-wrap" id="map-wrap">
+      <!-- CONFIGURE: replace src with your Google Maps embed URL -->
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3983.809!2d101.6969!3d3.1637!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc49c701efeae7%3A0xf4d98e5b2f1c26c8!2sKampung+Baru%2C+Kuala+Lumpur!5e0!3m2!1sen!2smy!4v1"
+        allowfullscreen="" loading="lazy" title="Our location"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── FOOTER ──────────────────────────────────────────────── -->
+<footer role="contentinfo">
+  <div class="ft-top">
+    <div class="ft-brand">
+      <span class="ft-logo" id="footer-name">MAS Kampong Bharu</span>
+      <p data-i18n="ft_desc">The last traditional Malay village in the heart of Kuala Lumpur. Est. 1899 under royal land grant. Malay Agricultural Settlement (MAS).</p>
+    </div>
+    <div class="ft-col">
+      <h4 data-i18n="ft_explore">Explore</h4>
+      <ul>
+        <li><a href="#story"     data-i18n="nav_story">Our Story</a></li>
+        <li><a href="#food"      data-i18n="food_heading">Food Trail</a></li>
+        <li><a href="#walk"      data-i18n="nav_walk">Heritage Walk</a></li>
+        <li><a href="#gallery"   data-i18n="nav_gallery">Gallery</a></li>
+        <li><a href="#resources" data-i18n="res_heading">Resources</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4 data-i18n="ft_visit">Visit</h4>
+      <ul>
+        <li><a href="#visit"   data-i18n="visit_heading">Plan Your Visit</a></li>
+        <li><a href="#contact" data-i18n="contact_heading">Get in Touch</a></li>
+        <!-- CONFIGURE: Replace # with actual social media URLs -->
+        <li><a href="#" id="ft-fb"  aria-label="Facebook">Facebook</a></li>
+        <li><a href="#" id="ft-ig"  aria-label="Instagram">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <div>
+      <p class="ft-copy">
+        &copy; <span id="footer-year"></span>&nbsp;<span id="footer-biz">MAS Kampong Bharu</span>.
+        &nbsp;<span data-i18n="footer_rights">All rights reserved.</span>
+      </p>
+      <p class="ft-updated">
+        <span data-i18n="footer_updated">Last updated</span>: <span id="footer-date">—</span>
+      </p>
+    </div>
+    <div class="ft-socials">
+      <!-- CONFIGURE: Replace # with your actual social media profile URLs -->
+      <a href="#" class="soc" id="social-fb"  aria-label="Facebook"    rel="noopener noreferrer">f</a>
+      <a href="#" class="soc" id="social-ig"  aria-label="Instagram"   rel="noopener noreferrer">ig</a>
+      <a href="#" class="soc" id="social-tw"  aria-label="Twitter / X" rel="noopener noreferrer">𝕏</a>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ── JAVASCRIPT ──────────────────────────────────────────── -->
+<script>
+'use strict';
+
+/* ── CONFIGURE ──────────────────────────────────────────────
+   Paste your Google Sheet ID below.
+   Get it from: https://docs.google.com/spreadsheets/d/[SHEET_ID]/edit
+──────────────────────────────────────────────────────────── */
+const SHEET_ID  = '2PACX-1vQuaLF1ngdDNJEXbENwLQATHtdP67uDjNcsMulFgHhYS9x86z5Oyxvu_opy7_91-Gs_WkQULIT6L4ly'; // <!-- CONFIGURE -->
+const CSV_BASE  = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=`;
+
+/* ── TRANSLATIONS ───────────────────────────────────────────
+   All static UI strings. Never hardcode visible text in HTML.
+──────────────────────────────────────────────────────────── */
+const T = {
+en:{
+  // Announce
+  ann_text:'🕌 Free Heritage Walk every Tuesday, Thursday & Sunday — 9AM at Kelab Sultan Sulaiman',
+  ann_link:'Book a spot →',
+  // Nav
+  nav_story:'Our Story', nav_discover:'Visit & Explore',
+  nav_walk:'Heritage Walk', nav_gallery:'Gallery', nav_visit:'Plan Your Visit',
+  // ARIA
+  aria_en:'Switch to English', aria_bm:'Switch to Bahasa Melayu',
+  // Hero
+  hero_ey:'Kampong Bharu, Kuala Lumpur — Est. 1899',
+  hero_h1:'The Last Malay Village in the Heart of KL',
+  hero_sub:'125 years of Malay heritage, food & culture — steps from the Petronas Twin Towers.',
+  hero_cta1:'Plan My Visit', hero_cta2:'Explore Heritage',
+  hero_urgency:'Visit before the city changes — experience living heritage',
+  scroll_hint:'Scroll',
+  // Stats
+  stat1:'Years of\nHeritage', stat2:'Traditional\nVillages',
+  stat3:'Free Walks\nEvery Week', stat4:'On\nTripAdvisor',
+  // Discover
+  disc_label:'What To Do Here',
+  disc_heading:'Four Reasons to Visit',
+  disc_lead:'From food trails to heritage walks — there is something for every visitor.',
+  disc1_title:'Eat', disc1_desc:'Taste authentic Nasi Lemak, Satay Padang, and Kuih-Muih from stalls that have served the same recipes for generations.',disc1_link:'Food Guide',
+  disc2_title:'Walk', disc2_desc:'Join a free 2.5-hour guided heritage walk through seven villages, mosques, and 100-year-old wooden stilt houses.',disc2_link:'Walk Schedule',
+  disc3_title:'Shoot', disc3_desc:'Photograph the iconic Blue House, the Minangkabau Gateway arch, and the impossible contrast of village rooftops against the Twin Towers.',disc3_link:'View Gallery',
+  disc4_title:'Learn', disc4_desc:'Explore 125 years of Malay history. Download study guides, book a school group visit, and dive into the heritage conservation story.',disc4_link:'Resources',
+  // Story
+  story_label:'Our Heritage',
+  story_heading:'A Village That Refused to Disappear',
+  story_p1:'Established in 1899 under a royal land grant from the Sultan of Selangor, Kampong Bharu is the only traditional Malay village still standing inside a major city. The Malay Agricultural Settlement (MAS) designation — unique in Malaysia — has protected this land for over a century.',
+  story_p2:'While skyscrapers rose around it, Kampong Bharu held its ground. Wooden stilt houses, coconut palms, morning food stalls, and the call to prayer from Masjid Jamek — they are all still here.',
+  mas_badge:'Est. by\nRoyal Grant',
+  // Food
+  food_label:'Food Trail',
+  food_heading:'Where Flavour Meets Tradition',
+  food_lead:"Kampong Bharu's food scene is the most authentic in KL. These dishes have been cooked here for generations.",
+  // Walk
+  walk_label:'Guided Experience',
+  walk_heading:'The Heritage Walk',
+  walk_desc:'A free 2.5-hour guided walk through the living history of Kampong Bharu. Led by local heritage guides, the route takes in seven villages, historic landmarks, and stories you won\'t find in any guidebook.',
+  walk_days_l:'Days', walk_days:'Tuesday, Thursday & Sunday',
+  walk_time_l:'Time', walk_time:'9:00 AM — 11:30 AM',
+  walk_start_l:'Meeting Point', walk_start:'Kelab Sultan Sulaiman, Jalan Raja Muda Musa',
+  walk_cost_l:'Cost', walk_cost:'Free — donations welcome',
+  walk_cta:'Book a Spot',
+  stop1_name:'Kampung Baru Gateway',      stop1_desc:'Iconic Minangkabau-inspired arch — the entrance to the village',
+  stop2_name:'Kelab Sultan Sulaiman',     stop2_desc:'Historic 1920s club, birthplace of early Malay political movements',
+  stop3_name:'Rumah Biru (The Blue House)',stop3_desc:'The most photographed traditional Malay house in KL',
+  stop4_name:'Masjid Jamek Kg. Bharu',    stop4_desc:'Beautiful mosque blending Mughal and traditional Malay architecture',
+  stop5_name:'Heritage Food Stalls',      stop5_desc:'End the walk the right way — Nasi Lemak and Teh Tarik at Wanjo',
+  // Urgency
+  urgency_quote:'A village frozen in time — for now.',
+  urgency_body:'Kampong Bharu has stood for 125 years in the heart of Kuala Lumpur. As the city\'s skyline transforms around it, this living heritage community faces its greatest test yet. Every visit is an act of preservation.',
+  urgency_cta1:'Plan My Visit', urgency_cta2:'Get Involved',
+  urgency_tag:'Malay Agricultural Settlement (MAS) — Protected since 1950',
+  // Gallery
+  gal_label:'Visual Story', gal_heading:'Our Work',
+  gal_lead:"A photographer's paradise. A historian's archive. A community's memory.",
+  gf_all:'All', gf_arch:'Architecture', gf_food:'Food', gf_culture:'Culture', gf_people:'People',
+  ugc_text:'Share your visit — tag #KampongBharuKL on Instagram to be featured here',
+  ugc_btn:'#KampongBharuKL',
+  // Community
+  comm_label:'Community Leaders', comm_heading:'The People Behind the Heritage',
+  // Resources
+  res_label:'For Students & Teachers', res_heading:'Educational Resources',
+  res1_title:'Heritage Walk Route Map',   res1_desc:'Printable route covering all five heritage stops with transport access notes.',
+  res2_title:'History Fact Sheet',        res2_desc:'125 years in two pages — from the 1899 royal land grant to the present day.',
+  res3_title:'Malay Architecture Guide',  res3_desc:'Illustrated guide to traditional Malay stilt house design, carvings, and craftsmanship.',
+  res4_title:'Teacher Lesson Plan',       res4_desc:'Urbanisation & heritage conservation — a structured field trip guide for Form 4–5.',
+  res_pdf:'PDF Download', res_plan:'Lesson Plan',
+  grp_title:'Planning a School or Group Visit?',
+  grp_sub:'We welcome educational groups, researchers, and guided tours. Contact us to arrange.',
+  grp_cta:'Enquire Now',
+  // Visit
+  visit_label:'Getting Here', visit_heading:'Plan Your Visit',
+  vb1_title:'Getting Here', vb2_title:'Best Time to Visit', vb3_title:'Heritage Walk Schedule',
+  trans_lrt:'Kelana Jaya Line → Kampong Baru station (5 min walk)',
+  trans_mono:'KL Monorail → Medan Tuanku station (10 min walk)',
+  trans_car:'Street parking on Jalan Raja Alang · Mydin Mall parking nearby',
+  trans_grab:'Search "Kampung Baru Gateway" in Grab or Google Maps',
+  time1_l:'Early Morning', time1_v:'6:00 AM – 10:00 AM',
+  time1_n:'Food stalls at peak · cooler weather · best light for photography',
+  time2_l:'Late Afternoon', time2_v:'4:00 PM – 7:00 PM',
+  time2_n:'Golden hour photography · evening stalls open',
+  time3_l:'Avoid Midday', time3_v:'11:00 AM – 3:00 PM',
+  time3_n:'Very hot · many food stalls close between meals',
+  wt1_l:'Days',    wt1_v:'Every Tuesday, Thursday & Sunday',
+  wt2_l:'Time',    wt2_v:'9:00 AM – 11:30 AM (2.5 hours)',
+  wt3_l:'Start Point', wt3_v:'Kelab Sultan Sulaiman',
+  wt4_l:'Cost',    wt_free:'FREE',
+  // Contact
+  contact_label:'Find Us', contact_heading:'Get in Touch',
+  contact_intro:'Questions about visiting, group bookings, heritage walks, or media enquiries — we would love to hear from you.',
+  lbl_email:'Email', lbl_phone:'Phone', lbl_address:'Address', contact_btn:'Send Email',
+  // Footer
+  ft_desc:'The last traditional Malay village in the heart of Kuala Lumpur. Est. 1899.',
+  ft_explore:'Explore', ft_visit:'Visit',
+  footer_rights:'All rights reserved.', footer_updated:'Last updated',
+},
+bm:{
+  ann_text:'🕌 Jalan Warisan Percuma setiap Selasa, Khamis & Ahad — 9PG di Kelab Sultan Sulaiman',
+  ann_link:'Tempah tempat →',
+  nav_story:'Sejarah Kami', nav_discover:'Lawatan & Penerokaan',
+  nav_walk:'Jalan Warisan', nav_gallery:'Galeri', nav_visit:'Rancang Lawatan',
+  aria_en:'Tukar ke Bahasa Inggeris', aria_bm:'Tukar ke Bahasa Melayu',
+  hero_ey:'Kampong Bharu, Kuala Lumpur — Est. 1899',
+  hero_h1:'Kampung Melayu Terakhir di Jantung KL',
+  hero_sub:'125 tahun warisan, makanan & budaya Melayu — selangkah dari Menara Petronas.',
+  hero_cta1:'Rancang Lawatan', hero_cta2:'Terokai Warisan',
+  hero_urgency:'Lawati sebelum kota berubah — alami warisan hidup ini',
+  scroll_hint:'Tatal',
+  stat1:'Tahun\nWarisan', stat2:'Kampung\nTradisional',
+  stat3:'Jalan Percuma\nSetiap Minggu', stat4:'Di\nTripAdvisor',
+  disc_label:'Apa Yang Boleh Dilakukan',
+  disc_heading:'Empat Sebab Untuk Melawat',
+  disc_lead:'Dari laluan makanan hingga jalan warisan — ada sesuatu untuk setiap pelawat.',
+  disc1_title:'Makan', disc1_desc:'Nikmati Nasi Lemak, Satay Padang, dan Kuih-Muih dari gerai yang menggunakan resepi turun-temurun sejak generasi lalu.',disc1_link:'Panduan Makanan',
+  disc2_title:'Berjalan', disc2_desc:'Sertai jalan warisan berpandu percuma selama 2.5 jam melalui tujuh kampung, masjid, dan rumah pangsa kayu berusia 100 tahun.',disc2_link:'Jadual Jalan',
+  disc3_title:'Gambar', disc3_desc:'Abadikan Rumah Biru yang ikonik, gerbang Gateway, dan kontras unik bumbung kampung dengan Menara Berkembar Petronas.',disc3_link:'Lihat Galeri',
+  disc4_title:'Belajar', disc4_desc:'Terokai 125 tahun sejarah Melayu. Muat turun panduan pelajaran, tempah lawatan kumpulan sekolah, dan selami kisah pemuliharaan warisan.',disc4_link:'Sumber Pelajaran',
+  story_label:'Warisan Kami',
+  story_heading:'Kampung Yang Enggan Hilang',
+  story_p1:'Ditubuhkan pada tahun 1899 di bawah geran tanah diraja dari Sultan Selangor, Kampong Bharu adalah satu-satunya kampung Melayu tradisional yang masih berdiri di dalam bandar besar. Penetapan Penempatan Pertanian Melayu (MAS) — unik di Malaysia — telah melindungi tanah ini selama lebih dari seabad.',
+  story_p2:'Walaupun pencakar langit tumbuh di sekelilingnya, Kampong Bharu tetap bertahan. Rumah banglo kayu, pokok kelapa, gerai makanan pagi, dan azan dari Masjid Jamek — semuanya masih ada di sini.',
+  mas_badge:'Ditubuhkan\nGeran Diraja',
+  food_label:'Laluan Makanan',
+  food_heading:'Di Mana Rasa Bertemu Tradisi',
+  food_lead:'Hidangan di Kampong Bharu adalah yang paling asli di KL. Resipi-resipi ini telah dimasak di sini sejak turun-temurun.',
+  walk_label:'Pengalaman Berpandu',
+  walk_heading:'Jalan Warisan',
+  walk_desc:'Jalan warisan berpandu percuma selama 2.5 jam melalui sejarah hidup Kampong Bharu. Dipandu oleh pemandu warisan tempatan, laluan ini merangkumi tujuh kampung, mercu tanda bersejarah, dan cerita-cerita yang tidak akan anda temui dalam mana-mana buku panduan.',
+  walk_days_l:'Hari', walk_days:'Selasa, Khamis & Ahad',
+  walk_time_l:'Masa', walk_time:'9:00 PG — 11:30 PG',
+  walk_start_l:'Titik Pertemuan', walk_start:'Kelab Sultan Sulaiman, Jalan Raja Muda Musa',
+  walk_cost_l:'Bayaran', walk_cost:'Percuma — derma dialu-alukan',
+  walk_cta:'Tempah Tempat',
+  stop1_name:'Gerbang Kampung Baru',         stop1_desc:'Gerbang ikonik berinspirasi Minangkabau — pintu masuk ke kampung',
+  stop2_name:'Kelab Sultan Sulaiman',         stop2_desc:'Kelab bersejarah 1920an, tempat lahirnya gerakan politik Melayu awal',
+  stop3_name:'Rumah Biru',                    stop3_desc:'Rumah Melayu tradisional paling banyak difotografi di KL',
+  stop4_name:'Masjid Jamek Kg. Bharu',        stop4_desc:'Masjid indah menggabungkan seni bina Mughal dan Melayu tradisional',
+  stop5_name:'Gerai Makanan Warisan',          stop5_desc:'Tamatkan jalan dengan cara terbaik — Nasi Lemak dan Teh Tarik di Wanjo',
+  urgency_quote:'Kampung beku dalam masa — buat masa ini.',
+  urgency_body:'Kampong Bharu telah berdiri selama 125 tahun di jantung Kuala Lumpur. Semasa langit kota berubah di sekelilingnya, komuniti warisan hidup ini berhadapan dengan ujian terberatnya. Setiap lawatan adalah satu tindakan pemuliharaan.',
+  urgency_cta1:'Rancang Lawatan', urgency_cta2:'Sertai Kami',
+  urgency_tag:'Penempatan Pertanian Melayu (MAS) — Dilindungi sejak 1950',
+  gal_label:'Cerita Visual', gal_heading:'Hasil Kerja Kami',
+  gal_lead:'Syurga ahli fotografi. Arkib ahli sejarah. Ingatan komuniti.',
+  gf_all:'Semua', gf_arch:'Seni Bina', gf_food:'Makanan', gf_culture:'Budaya', gf_people:'Manusia',
+  ugc_text:'Kongsi lawatan anda — tag #KampongBharuKL di Instagram untuk dipaparkan di sini',
+  ugc_btn:'#KampongBharuKL',
+  comm_label:'Pemimpin Komuniti', comm_heading:'Orang-Orang Di Sebalik Warisan',
+  res_label:'Untuk Pelajar & Guru', res_heading:'Sumber Pendidikan',
+  res1_title:'Peta Laluan Jalan Warisan',    res1_desc:'Laluan boleh cetak merangkumi semua lima hentian warisan dengan nota akses pengangkutan.',
+  res2_title:'Lembaran Fakta Sejarah',       res2_desc:'125 tahun dalam dua muka surat — dari geran tanah diraja 1899 hingga kini.',
+  res3_title:'Panduan Seni Bina Melayu',     res3_desc:'Panduan bergambar tentang reka bentuk rumah pangsa Melayu tradisional, ukiran, dan kraf.',
+  res4_title:'Pelan Pelajaran Guru',         res4_desc:'Pembandaran & pemuliharaan warisan — panduan lawatan lapangan berstruktur untuk Tingkatan 4–5.',
+  res_pdf:'Muat Turun PDF', res_plan:'Pelan Pelajaran',
+  grp_title:'Merancang Lawatan Sekolah atau Kumpulan?',
+  grp_sub:'Kami mengalu-alukan kumpulan pendidikan, penyelidik, dan lawatan berpandu. Hubungi kami untuk mengaturkan.',
+  grp_cta:'Hubungi Sekarang',
+  visit_label:'Cara Ke Sini', visit_heading:'Rancang Lawatan Anda',
+  vb1_title:'Cara Ke Sini', vb2_title:'Masa Terbaik Untuk Melawat', vb3_title:'Jadual Jalan Warisan',
+  trans_lrt:'Laluan Kelana Jaya → Stesen Kampong Baru (5 min jalan kaki)',
+  trans_mono:'Monorel KL → Stesen Medan Tuanku (10 min jalan kaki)',
+  trans_car:'Tempat letak kereta di Jalan Raja Alang · Tempat letak kereta Mydin Mall berdekatan',
+  trans_grab:'Cari "Kampung Baru Gateway" dalam Grab atau Google Maps',
+  time1_l:'Awal Pagi', time1_v:'6:00 PG – 10:00 PG',
+  time1_n:'Gerai makanan di kemuncak · cuaca sejuk · cahaya terbaik untuk fotografi',
+  time2_l:'Lewat Petang', time2_v:'4:00 PTG – 7:00 PTG',
+  time2_n:'Fotografi waktu emas · gerai malam dibuka',
+  time3_l:'Elakkan Tengah Hari', time3_v:'11:00 PG – 3:00 PTG',
+  time3_n:'Sangat panas · banyak gerai makanan tutup antara waktu makan',
+  wt1_l:'Hari',        wt1_v:'Setiap Selasa, Khamis & Ahad',
+  wt2_l:'Masa',        wt2_v:'9:00 PG – 11:30 PG (2.5 jam)',
+  wt3_l:'Titik Mula',  wt3_v:'Kelab Sultan Sulaiman',
+  wt4_l:'Bayaran',     wt_free:'PERCUMA',
+  contact_label:'Jumpa Kami', contact_heading:'Hubungi Kami',
+  contact_intro:'Pertanyaan tentang lawatan, tempahan kumpulan, jalan warisan, atau pertanyaan media — kami ingin mendengar daripada anda.',
+  lbl_email:'E-mel', lbl_phone:'Telefon', lbl_address:'Alamat', contact_btn:'Hantar E-mel',
+  ft_desc:'Kampung Melayu tradisional terakhir di jantung Kuala Lumpur. Est. 1899.',
+  ft_explore:'Terokai', ft_visit:'Lawatan',
+  footer_rights:'Hak cipta terpelihara.', footer_updated:'Kemaskini terakhir',
+}};
+
+/* ── FALLBACK CONTENT ──────────────────────────────────────── */
+const FALLBACK = {
+  config:{
+    business_name:'MAS Kampong Bharu',
+    hero_photo_url:'',
+    about_photo_url:'',
+    email:'info@maskampongbharu.org.my',
+    phone:'+60 3-XXXX XXXX',
+    address_en:'Kampong Bharu, 50480 Kuala Lumpur, Malaysia',
+    address_bm:'Kampong Bharu, 50480 Kuala Lumpur, Malaysia',
+    maps_embed_url:'',
+    facebook_url:'#', instagram_url:'#', twitter_url:'#',
+    last_updated_en: new Date().toLocaleDateString('en-MY',{year:'numeric',month:'long',day:'numeric'}),
+    last_updated_bm: new Date().toLocaleDateString('ms-MY',{year:'numeric',month:'long',day:'numeric'}),
+  },
+  food:[
+    {name_en:'Nasi Lemak',name_bm:'Nasi Lemak',
+     description_en:'KL\'s most iconic breakfast — fragrant coconut rice with sambal, anchovies, peanuts and egg. Best at Wanjo, open from 6AM.',
+     description_bm:'Sarapan paling ikonik KL — nasi lemak wangi bersama sambal, ikan bilis, kacang dan telur. Terbaik di Wanjo, buka dari 6PG.',
+     where_en:'Wanjo, Jalan Raja Alang',where_bm:'Wanjo, Jalan Raja Alang',
+     hours:'6:00 AM – 12:00 PM',photo_url:'',badge_en:'Must Try',badge_bm:'Wajib Cuba'},
+    {name_en:'Satay Padang',name_bm:'Satay Padang',
+     description_en:'Kampong Bharu\'s own style — skewered meat in a rich yellow spiced sauce, distinct from anywhere else in Malaysia.',
+     description_bm:'Gaya tersendiri Kampong Bharu — daging cucuk dalam sos kuning berempah yang kaya, berbeza dari mana-mana tempat lain.',
+     where_en:'Pak Saf, Jalan Raja Muda Musa',where_bm:'Pak Saf, Jalan Raja Muda Musa',
+     hours:'5:00 PM – 11:00 PM',photo_url:'',badge_en:'Local Favourite',badge_bm:'Kegemaran Tempatan'},
+    {name_en:'Kuih-Muih',name_bm:'Kuih-Muih',
+     description_en:'Traditional Malay cakes and sweets — steamed, fried, and layered. An edible archive of Malay culinary heritage.',
+     description_bm:'Kuih dan manisan tradisional Melayu — kukus, goreng, dan berlapis. Arkib warisan kulinari Melayu yang boleh dimakan.',
+     where_en:'Morning market, Jalan Raja Alang',where_bm:'Pasar pagi, Jalan Raja Alang',
+     hours:'6:00 AM – 10:00 AM',photo_url:'',badge_en:'Heritage Recipe',badge_bm:'Resepi Warisan'},
+    {name_en:'Roti Canai & Teh Tarik',name_bm:'Roti Canai & Teh Tarik',
+     description_en:'Crispy, flaky flatbread with dhal or curry. Paired with a glass of pulled tea — the perfect way to end a heritage walk.',
+     description_bm:'Roti canai rangup dengan dhal atau kari. Dinikmati bersama teh tarik — cara terbaik untuk menamatkan jalan warisan.',
+     where_en:'Various mamak stalls, open all day',where_bm:'Gerai mamak pelbagai, buka sepanjang hari',
+     hours:'All Day',photo_url:'',badge_en:'',badge_bm:''},
+  ],
+  team:[
+    {name:"Dato' Haji Ahmad",role_en:'Chairman',role_bm:'Pengerusi',
+     bio_en:'Leading our community with wisdom and long-standing dedication.',
+     bio_bm:'Memimpin komuniti kami dengan kebijaksanaan dan dedikasi yang mendalam.',
+     photo_url:'',visible:'TRUE'},
+    {name:'Puan Aminah Binti Hamid',role_en:'Secretary',role_bm:'Setiausaha',
+     bio_en:'Coordinating all community initiatives with remarkable efficiency.',
+     bio_bm:'Menyelaraskan semua inisiatif komuniti dengan cekap dan penuh perhatian.',
+     photo_url:'',visible:'TRUE'},
+    {name:'En. Roslan Bin Ismail',role_en:'Treasurer',role_bm:'Bendahari',
+     bio_en:'Ensuring the financial health and full transparency of our organisation.',
+     bio_bm:'Memastikan kesihatan kewangan dan ketelusan penuh organisasi kami.',
+     photo_url:'',visible:'TRUE'},
+  ],
+  gallery:[
+    {image_url:'',caption_en:'Kampung Baru Gateway — Minangkabau-inspired arch',caption_bm:'Gerbang Kampung Baru — gerbang berinspirasi Minangkabau',category:'architecture',visible:'TRUE'},
+    {image_url:'',caption_en:'Rumah Biru — the iconic Blue House',caption_bm:'Rumah Biru yang ikonik',category:'architecture',visible:'TRUE'},
+    {image_url:'',caption_en:'Nasi Lemak at dawn — Wanjo restaurant',caption_bm:'Nasi Lemak waktu subuh — Restoran Wanjo',category:'food',visible:'TRUE'},
+    {image_url:'',caption_en:'Masjid Jamek Kampong Bharu',caption_bm:'Masjid Jamek Kampong Bharu',category:'architecture',visible:'TRUE'},
+    {image_url:'',caption_en:'Morning community gathering',caption_bm:'Perhimpunan komuniti pagi',category:'people',visible:'TRUE'},
+    {image_url:'',caption_en:'Citrawarna Festival — cultural performance',caption_bm:'Festival Citrawarna — persembahan budaya',category:'culture',visible:'TRUE'},
+    {image_url:'',caption_en:'Traditional Malay stilt house detail',caption_bm:'Butiran rumah pangsa Melayu tradisional',category:'architecture',visible:'TRUE'},
+    {image_url:'',caption_en:'Satay Padang — Pak Saf',caption_bm:'Satay Padang — Pak Saf',category:'food',visible:'TRUE'},
+  ],
+};
+
+/* ── STATE ────────────────────────────────────────────────── */
+let lang  = localStorage.getItem('siteLang') || 'en';
+let data  = JSON.parse(JSON.stringify(FALLBACK));
+
+/* ── UTILS ────────────────────────────────────────────────── */
+function esc(s){
+  if(!s)return'';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+}
+function bival(obj,key){
+  const bm=obj[key+'_bm'],en=obj[key+'_en']||'';
+  return lang==='bm'?(bm&&bm.trim()!==''?bm:en):en;
+}
+function $id(id){return document.getElementById(id)}
+function setText(id,v){const e=$id(id);if(e)e.textContent=v}
+function setHref(id,v){const e=$id(id);if(e&&v&&v!=='#')e.href=v}
+
+/* ── CSV PARSER ───────────────────────────────────────────── */
+function parseCSV(raw){
+  const rows=[];let i=0,n=raw.length;
+  while(i<n){
+    const row=[];
+    while(i<n&&raw[i]!=='\n'){
+      let f='';
+      if(raw[i]==='"'){
+        i++;
+        while(i<n){
+          if(raw[i]==='"'&&raw[i+1]==='"'){f+='"';i+=2}
+          else if(raw[i]==='"'){i++;break}
+          else f+=raw[i++];
+        }
+      } else {
+        while(i<n&&raw[i]!==','&&raw[i]!=='\n')f+=raw[i++];
+      }
+      row.push(f.trim());
+      if(i<n&&raw[i]===',')i++;
+    }
+    if(raw[i]==='\n')i++;
+    if(row.length>1||(row.length===1&&row[0]!==''))rows.push(row);
+  }
+  if(rows.length<2)return[];
+  const hdrs=rows[0];
+  return rows.slice(1).map(r=>{
+    const o={};hdrs.forEach((h,idx)=>{o[h]=r[idx]!==undefined?r[idx]:''});return o;
+  });
+}
+
+/* ── FETCH ────────────────────────────────────────────────── */
+async function fetchTab(name){
+  const r=await fetch(CSV_BASE+encodeURIComponent(name),{cache:'no-cache'});
+  if(!r.ok)throw new Error(`HTTP ${r.status}`);
+  return parseCSV(await r.text());
+}
+
+async function loadData(){
+  if(SHEET_ID==='YOUR_GOOGLE_SHEET_ID'){
+    console.info('[MAS] No Sheet ID — using fallback content.');
+    renderAll();return;
+  }
+  try{
+    const[cfgRows,svcRows,teamRows,galRows]=await Promise.all([
+      fetchTab('site_config'),fetchTab('services'),fetchTab('team'),fetchTab('gallery')
+    ]);
+    const cfg={...FALLBACK.config};
+    cfgRows.forEach(r=>{
+      if(!r.key)return;
+      cfg[r.key+'_en']=r.value_en||cfg[r.key+'_en']||'';
+      cfg[r.key+'_bm']=r.value_bm||cfg[r.key+'_bm']||'';
+      cfg[r.key]=r.value_en||cfg[r.key]||'';
+    });
+    data.config=cfg;
+    // services tab maps to food if present; fall back to FALLBACK.food
+    if(svcRows.length){
+      data.food=svcRows.filter(r=>r.visible!=='FALSE').map(r=>({
+        name_en:r.name_en||'',name_bm:r.name_bm||'',
+        description_en:r.description_en||'',description_bm:r.description_bm||'',
+        where_en:r.price||'',where_bm:r.price||'',
+        hours:r.hours||'',photo_url:r.photo_url||'',
+        badge_en:'',badge_bm:''
+      }));
+    }
+    data.team=teamRows.filter(r=>r.visible!=='FALSE');
+    data.gallery=galRows.filter(r=>r.visible!=='FALSE');
+    renderAll();
+  }catch(err){
+    console.warn('[MAS] Sheet fetch failed — using fallback.',err);
+    renderAll();
+  }
+}
+
+/* ── RENDER: CONFIG ───────────────────────────────────────── */
+function renderConfig(){
+  const c=data.config;
+  const biz=c.business_name||'MAS Kampong Bharu';
+  document.title=biz+' — The Last Malay Village in KL';
+
+  ['site-logo','footer-name','footer-biz'].forEach(id=>setText(id,biz));
+
+  // Hero photo
+  if(c.hero_photo_url){
+    const bg=$id('hero-bg');
+    if(bg){
+      bg.style.backgroundImage=`url(${esc(c.hero_photo_url)})`;
+      const img=new Image();
+      img.onload=()=>{bg.classList.add('loaded')};
+      img.src=c.hero_photo_url;
+    }
+  }
+
+  // Story (about) photo
+  const wrap=$id('story-img-wrap');
+  if(wrap&&c.about_photo_url){
+    const ph=$id('story-img-ph');
+    if(ph)ph.style.display='none';
+    const existing=wrap.querySelector('img');
+    if(existing){existing.src=c.about_photo_url}
+    else{
+      const img=document.createElement('img');
+      img.src=c.about_photo_url;img.alt=biz+' heritage photo';
+      img.loading='lazy';img.style.cssText='width:100%;height:100%;object-fit:cover;';
+      wrap.appendChild(img);
+    }
+  }
+
+  // Contact
+  setText('contact-email',c.email||'');
+  setText('contact-phone',c.phone||'');
+  setText('contact-address',bival(c,'address'));
+  const btn=$id('contact-btn');
+  if(btn&&c.email)btn.href='mailto:'+c.email;
+
+  // Map
+  if(c.maps_embed_url){
+    const mw=$id('map-wrap');
+    if(mw)mw.innerHTML=`<iframe src="${esc(c.maps_embed_url)}" allowfullscreen loading="lazy" title="Our location" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+  }
+
+  // Socials
+  setHref('social-fb',c.facebook_url);
+  setHref('social-ig',c.instagram_url);
+  setHref('social-tw',c.twitter_url);
+  setHref('ft-fb',c.facebook_url);
+  setHref('ft-ig',c.instagram_url);
+
+  // Footer date
+  const dateEl=$id('footer-date');
+  if(dateEl)dateEl.textContent=bival(c,'last_updated')||'';
+  const yearEl=$id('footer-year');
+  if(yearEl)yearEl.textContent=new Date().getFullYear();
+}
+
+/* ── RENDER: FOOD ─────────────────────────────────────────── */
+function renderFood(){
+  const grid=$id('food-grid');if(!grid)return;
+  const items=data.food||data.services||[];
+  if(!items.length){grid.innerHTML='';return}
+  grid.innerHTML=items.map(f=>`
+    <article class="food-card">
+      <div class="food-img">
+        ${f.photo_url
+          ?`<img src="${esc(f.photo_url)}" alt="${esc(bival(f,'name'))}" loading="lazy">`
+          :`<div class="food-img-ph" aria-hidden="true">🍛</div>`}
+        ${bival(f,'badge')?`<span class="food-badge">${esc(bival(f,'badge'))}</span>`:''}
+      </div>
+      <div class="food-body">
+        <div class="food-name">${esc(bival(f,'name'))}</div>
+        <p class="food-desc">${esc(bival(f,'description'))}</p>
+        <div class="food-meta">
+          ${bival(f,'where')?`<span>📍 <strong>${lang==='bm'?'Di mana':'Where'}</strong> ${esc(bival(f,'where'))}</span>`:''}
+          ${f.hours?`<span>🕐 <strong>${lang==='bm'?'Waktu':'Hours'}</strong> ${esc(f.hours)}</span>`:''}
+        </div>
+      </div>
+    </article>`).join('');
+}
+
+/* ── RENDER: GALLERY ──────────────────────────────────────── */
+let activeFilter='all';
+function renderGallery(){
+  const grid=$id('gallery-grid');if(!grid)return;
+  const items=(data.gallery||[]).filter(
+    i=>activeFilter==='all'||!i.category||(i.category===activeFilter));
+  if(!items.length){
+    grid.innerHTML=[1,2,3,4,5,6].map(()=>
+      `<div class="gi"><div class="gi-ph" aria-hidden="true">◈</div></div>`).join('');
+    return;
+  }
+  grid.innerHTML=items.map(item=>`
+    <figure class="gi" data-cat="${esc(item.category||'all')}">
+      ${item.image_url
+        ?`<img src="${esc(item.image_url)}" alt="${esc(bival(item,'caption'))}" loading="lazy">`
+        :`<div class="gi-ph" aria-hidden="true">◈</div>`}
+      ${bival(item,'caption')
+        ?`<figcaption class="gi-cap">${esc(bival(item,'caption'))}</figcaption>`:''}
+    </figure>`).join('');
+}
+
+/* ── RENDER: TEAM ─────────────────────────────────────────── */
+function renderTeam(){
+  const grid=$id('team-grid');if(!grid)return;
+  if(!data.team||!data.team.length){grid.innerHTML='';return}
+  grid.innerHTML=data.team.map(m=>`
+    <article class="cc">
+      <div class="cc-av">
+        ${m.photo_url
+          ?`<img src="${esc(m.photo_url)}" alt="${esc(m.name)}" loading="lazy">`
+          :`<div class="cc-av-ph" aria-hidden="true">◈</div>`}
+      </div>
+      <div class="cc-name">${esc(m.name)}</div>
+      <div class="cc-role">${esc(bival(m,'role'))}</div>
+      <p class="cc-bio">${esc(bival(m,'bio'))}</p>
+    </article>`).join('');
+}
+
+/* ── APPLY I18N ───────────────────────────────────────────── */
+function applyI18n(){
+  const t=T[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.getAttribute('data-i18n');
+    if(t[k]!==undefined)el.textContent=t[k];
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{
+    const k=el.getAttribute('data-i18n-aria');
+    if(t[k]!==undefined)el.setAttribute('aria-label',t[k]);
+  });
+  // lang toggle buttons
+  ['btn-en','btn-en-m'].forEach(id=>{
+    const e=$id(id);if(e)e.setAttribute('aria-pressed',lang==='en'?'true':'false');
+  });
+  ['btn-bm','btn-bm-m'].forEach(id=>{
+    const e=$id(id);if(e)e.setAttribute('aria-pressed',lang==='bm'?'true':'false');
+  });
+  document.documentElement.lang=lang==='bm'?'ms':'en';
+}
+
+/* ── RENDER ALL ───────────────────────────────────────────── */
+function renderAll(){
+  renderConfig();
+  renderFood();
+  renderGallery();
+  renderTeam();
+  applyI18n();
+}
+
+/* ── SET LANGUAGE (PUBLIC) ────────────────────────────────── */
+function setLanguage(l){
+  if(l!=='en'&&l!=='bm')return;
+  lang=l;
+  localStorage.setItem('siteLang',lang);
+  document.body.classList.remove('lang-swap');
+  void document.body.offsetWidth;
+  document.body.classList.add('lang-swap');
+  renderAll();
+}
+
+/* ── GALLERY FILTERS ──────────────────────────────────────── */
+function initFilters(){
+  document.querySelectorAll('.gf').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.gf').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter=btn.dataset.cat||'all';
+      renderGallery();
+    });
+  });
+}
+
+/* ── NAV ──────────────────────────────────────────────────── */
+function initNav(){
+  const nav=$id('nav');
+  const burger=$id('hamburger');
+  const drawer=$id('mob-menu');
+  window.addEventListener('scroll',()=>
+    nav.classList.toggle('scrolled',window.scrollY>10),{passive:true});
+  burger.addEventListener('click',()=>{
+    const open=drawer.classList.toggle('open');
+    burger.classList.toggle('open',open);
+    burger.setAttribute('aria-expanded',String(open));
+    drawer.setAttribute('aria-hidden',String(!open));
+  });
+  drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    drawer.classList.remove('open');burger.classList.remove('open');
+    burger.setAttribute('aria-expanded','false');drawer.setAttribute('aria-hidden','true');
+  }));
+}
+
+/* ── FADE IN ON SCROLL ────────────────────────────────────── */
+function initFadeIn(){
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+}
+
+/* ── BOOT ─────────────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded',()=>{
+  initNav();
+  initFadeIn();
+  initFilters();
+  loadData();
+});
+</script>
+</body>
+</html>

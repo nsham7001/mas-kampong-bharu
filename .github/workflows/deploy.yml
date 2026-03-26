@@ -1,0 +1,166 @@
+# ──────────────────────────────────────────────────────────────────
+# CI/CD Pipeline — MAS Kampong Bharu
+#
+# Triggers:
+#   push → main        Deploy to production (live site)
+#   pull_request → main  Deploy preview + comment URL on the PR
+#
+# Required GitHub Secrets:
+#   NETLIFY_AUTH_TOKEN   Personal access token from Netlify
+#   NETLIFY_SITE_ID      API ID of your Netlify site
+#
+# See DEPLOYMENT.md for step-by-step secret setup instructions.
+# ──────────────────────────────────────────────────────────────────
+
+name: CI / Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write  # needed to post preview URL comment on PRs
+
+# Cancel any in-progress run for the same branch/PR
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+
+  # ── JOB 1: VALIDATE ─────────────────────────────────────────────
+  # Lightweight checks before any deployment happens.
+  # Fails fast so a broken push never reaches Netlify.
+  # ────────────────────────────────────────────────────────────────
+  validate:
+    name: Validate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: index.html exists
+        run: |
+          if [ ! -f index.html ]; then
+            echo "❌  index.html not found in repository root"
+            exit 1
+          fi
+          echo "✅  index.html found"
+
+      - name: File size check
+        run: |
+          SIZE=$(wc -c < index.html)
+          KB=$(( SIZE / 1024 ))
+          echo "📦  index.html — ${KB} KB (${SIZE} bytes)"
+          if [ "$SIZE" -gt 524288 ]; then
+            echo "⚠️   File exceeds 512 KB. Consider externalising large assets."
+          fi
+
+      - name: Google Sheet ID configured
+        run: |
+          if grep -q "YOUR_GOOGLE_SHEET_ID" index.html; then
+            echo "⚠️   SHEET_ID is still the placeholder value."
+            echo "     The site will deploy but will show fallback content only."
+            echo "     Edit index.html and replace YOUR_GOOGLE_SHEET_ID with your real Sheet ID."
+          else
+            echo "✅  Google Sheet ID is configured"
+          fi
+
+      - name: HTML syntax check
+        run: |
+          python3 - <<'PYEOF'
+          from html.parser import HTMLParser
+
+          class SyntaxChecker(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.tag_stack = []
+                  self.void_tags = {
+                      'area','base','br','col','embed','hr','img',
+                      'input','link','meta','param','source','track','wbr'
+                  }
+
+              def handle_starttag(self, tag, attrs):
+                  if tag not in self.void_tags:
+                      self.tag_stack.append(tag)
+
+              def handle_endtag(self, tag):
+                  if tag in self.void_tags:
+                      return
+                  if self.tag_stack and self.tag_stack[-1] == tag:
+                      self.tag_stack.pop()
+
+          with open("index.html", encoding="utf-8") as f:
+              content = f.read()
+
+          try:
+              checker = SyntaxChecker()
+              checker.feed(content)
+              if checker.tag_stack:
+                  print(f"⚠️   Possibly unclosed tags: {checker.tag_stack[-5:]}")
+              else:
+                  print("✅  HTML structure looks well-formed")
+          except Exception as e:
+              print(f"❌  HTML parse error: {e}")
+              raise SystemExit(1)
+          PYEOF
+
+      - name: Required config comments present
+        run: |
+          MISSING=0
+          for marker in "CONFIGURE" "SHEET_ID" "YOUR_GOOGLE_SHEET_ID"; do
+            if ! grep -q "$marker" index.html; then
+              echo "ℹ️   Config marker not found: $marker"
+            fi
+          done
+          echo "✅  Config marker check complete"
+
+  # ── JOB 2: DEPLOY ───────────────────────────────────────────────
+  # Deploys to Netlify.
+  #   push → main     → production (--prod)
+  #   pull_request    → draft preview, URL posted as PR comment
+  # ────────────────────────────────────────────────────────────────
+  deploy:
+    name: Deploy → ${{ github.event_name == 'push' && 'Production' || 'Preview' }}
+    runs-on: ubuntu-latest
+    needs: validate
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy to Netlify
+        id: netlify
+        uses: nwtgck/actions-netlify@v3.0
+        with:
+          publish-dir: "."
+          production-deploy: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          deploy-message: |
+            ${{ github.event_name == 'push'
+              && format('Production — {0} — {1}', github.sha, github.event.head_commit.message)
+              || format('Preview — PR #{0} — {1}', github.event.pull_request.number, github.event.pull_request.title) }}
+          enable-pull-request-comment: true
+          overwrites-pull-request-comment: true
+          enable-commit-comment: false
+          netlify-config-path: "./netlify.toml"
+          fails-without-credentials: true
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        timeout-minutes: 5
+
+      - name: Print deploy URL
+        run: |
+          echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "🌐  Production URL : ${{ steps.netlify.outputs.netlify-url }}"
+          else
+            echo "🔍  Preview URL    : ${{ steps.netlify.outputs.deploy-url }}"
+          fi
+          echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
