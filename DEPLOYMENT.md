@@ -107,14 +107,21 @@ Netlify will do a first deploy. After this, **disable Netlify's automatic deploy
 
 1. Go to your GitHub repository
 2. Click **Settings** → **Secrets and variables** → **Actions**
-3. Click **"New repository secret"** and add these two secrets:
+3. Click **"New repository secret"** and add these **three** secrets:
 
-| Secret name | Value |
-|-------------|-------|
-| `NETLIFY_AUTH_TOKEN` | The personal access token from Step 3 |
-| `NETLIFY_SITE_ID` | The Site ID from Step 4 |
+| Secret name | Value | Where to get it |
+|-------------|-------|----------------|
+| `NETLIFY_AUTH_TOKEN` | Personal access token | Step 3 above |
+| `NETLIFY_SITE_ID` | API ID of your Netlify site | Step 4 above |
+| `SHEET_ID` | Your Google Sheet ID | The string between `/d/` and `/edit` in your Sheet URL |
 
-> ⚠️ Secret names must be typed **exactly** as shown above — the workflow reads them by name.
+**How to find your Sheet ID:**
+```
+https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms/edit
+                                        ↑ this part is your Sheet ID ↑
+```
+
+> ⚠️ Secret names must be typed **exactly** as shown — the workflow reads them by name. `sheet_id` will not work; it must be `SHEET_ID`.
 
 ---
 
@@ -177,21 +184,32 @@ Review the preview, then merge the PR to push to production.
 
 ### `validate` job
 
-Runs on every push and PR. Fails fast before wasting a deploy.
+Runs on every push and PR against the **source file** (before injection). Fails fast before wasting a deploy.
 
 | Check | What it does |
 |-------|-------------|
 | **File exists** | Confirms `index.html` is in the repo root |
 | **File size** | Warns if `index.html` exceeds 512 KB |
-| **Sheet ID** | Warns (but doesn't fail) if `YOUR_GOOGLE_SHEET_ID` placeholder is still present |
+| **Sheet ID placeholder** | Confirms `YOUR_GOOGLE_SHEET_ID` is still in source — this is *correct and expected* |
 | **HTML syntax** | Python's `html.parser` checks for structural errors |
-| **Config markers** | Confirms `<!-- CONFIGURE -->` comments are in place |
+| **Config markers** | Confirms `<!-- CONFIGURE -->` and `SHEET_ID` markers are in place |
 
-> The Sheet ID check is a **warning, not a failure**. The site deploys and works with fallback content even without a Sheet ID configured. This allows deploying a "coming soon" version before the Sheet is set up.
+### `deploy` job — Sheet ID injection
 
-### `deploy` job
+This is the key masking step. Runs only after `validate` passes.
 
-Runs only after `validate` passes.
+```
+GitHub repo (source)          Runner (ephemeral memory)       Netlify (deployed)
+─────────────────────         ─────────────────────────       ──────────────────
+YOUR_GOOGLE_SHEET_ID   ──►   sed inject from SHEET_ID  ──►   1BxiMVs0XRA5n...
+  (placeholder,              secret at runtime               (real ID, only
+   safe to commit)           (never written to disk)          in deployed file)
+```
+
+1. `checkout` — pulls source with placeholder intact
+2. **Inject Sheet ID** — `sed` replaces `YOUR_GOOGLE_SHEET_ID` with the value from the `SHEET_ID` secret in the runner's working copy only. The repo is never modified.
+3. Verifies the replacement worked (without logging the actual ID value)
+4. Deploys the injected file to Netlify
 
 | Trigger | Behaviour |
 |---------|-----------|
@@ -199,6 +217,8 @@ Runs only after `validate` passes.
 | `pull_request` to `main` | Draft deploy — temporary preview URL, auto-posted as PR comment |
 
 Uses [`nwtgck/actions-netlify@v3`](https://github.com/nwtgck/actions-netlify) — handles production vs. preview logic, PR comments, and deploy message formatting automatically.
+
+> **What if `SHEET_ID` is not set?** The deploy continues with the placeholder intact — the site works and shows fallback content. This lets you deploy a working "coming soon" version before the Sheet is ready.
 
 ---
 
@@ -219,6 +239,18 @@ main ─────────────────────────
 ---
 
 ## Troubleshooting
+
+### Sheet ID injection fails — "placeholder still present after sed"
+
+The `SHEET_ID` secret value may contain unexpected characters. Verify:
+1. Go to **Settings → Secrets and variables → Actions** in your GitHub repo
+2. Check that `SHEET_ID` contains only the raw ID string (no quotes, no spaces, no URL around it)
+3. Correct format: `1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms`
+4. Wrong format: `https://docs.google.com/spreadsheets/d/1BxiMVs0.../edit`
+
+### Site deployed but still shows fallback content (Sheet data not loading)
+
+The `SHEET_ID` secret may not be set, or was set incorrectly. Check the **"Inject Google Sheet ID"** step in the Actions run log — it will say either "injected from secret" or "SHEET_ID secret is not set". If not set, add or correct the secret and re-run the workflow.
 
 ### Pipeline fails at "validate" — HTML syntax error
 

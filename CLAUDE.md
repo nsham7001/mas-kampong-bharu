@@ -131,7 +131,9 @@ Automated deploy via GitHub Actions → Netlify. See `DEPLOYMENT.md` for full se
 1. `validate` — checks file exists, size, Sheet ID placeholder, HTML syntax
 2. `deploy` — uses `nwtgck/actions-netlify@v3`; production vs. preview determined by trigger type
 
-**Required GitHub secrets:** `NETLIFY_AUTH_TOKEN`, `NETLIFY_SITE_ID`
+**Required GitHub secrets:** `NETLIFY_AUTH_TOKEN`, `NETLIFY_SITE_ID`, `SHEET_ID`
+
+**Sheet ID masking:** `index.html` always contains the placeholder `YOUR_GOOGLE_SHEET_ID` in source. The deploy job injects the real value from the `SHEET_ID` secret via `sed` on the runner's ephemeral working copy — the repo is never modified and the ID never appears in git history.
 
 **`netlify.toml`** sets security headers (CSP, X-Frame-Options, etc.) and disables caching on `index.html` so Google Sheet changes appear immediately on next page load.
 
